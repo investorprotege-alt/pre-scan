@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30T07:33:46.288853+11:00",
+  "generated_at": "2026-12-01T13:08:12.525106+11:00",
   "screener_breakdown": {
-    "1-Week Movers >20%": 1,
+    "1-Week Movers >20%": 5,
     "1-Month Movers >30%": 2,
     "3-Month Movers >50%": 1,
     "6-Month Movers >100%": 1,
@@ -28,16 +28,34 @@
       "in_top_sector": false
     },
     {
-      "ticker": "CSGP",
-      "company": "CoStar Group",
-      "sector": "Real Estate",
-      "industry": "Real Estate Services",
-      "price": 34.92,
-      "ret_1w": 21.67,
-      "ret_1m": 26.8,
-      "ret_3m": 8.38,
-      "ret_6m": 8.45,
-      "avg_vol": 5109625,
+      "ticker": "COHR",
+      "company": "Coherent Corp.",
+      "sector": "Information Technology",
+      "industry": "Electronic Components",
+      "price": 242.64,
+      "ret_1w": 29.6,
+      "ret_1m": 2.28,
+      "ret_3m": -12.67,
+      "ret_6m": -33.14,
+      "avg_vol": 10757725,
+      "screeners": [
+        "1-Week Movers >20%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "AXON",
+      "company": "Axon Enterprise",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "price": 366.46,
+      "ret_1w": 25.87,
+      "ret_1m": -16.34,
+      "ret_3m": -35.32,
+      "ret_6m": -23.15,
+      "avg_vol": 1932675,
       "screeners": [
         "1-Week Movers >20%"
       ],
@@ -46,16 +64,70 @@
       "in_top_sector": false
     },
     {
+      "ticker": "STX",
+      "company": "Seagate Technology",
+      "sector": "Information Technology",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "price": 563.59,
+      "ret_1w": 23.32,
+      "ret_1m": -19.54,
+      "ret_3m": -31.91,
+      "ret_6m": -38.73,
+      "avg_vol": 5313490,
+      "screeners": [
+        "1-Week Movers >20%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "WDC",
+      "company": "Western Digital",
+      "sector": "Information Technology",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "price": 321.63,
+      "ret_1w": 23.18,
+      "ret_1m": -18.66,
+      "ret_3m": -28.59,
+      "ret_6m": -41.08,
+      "avg_vol": 8145160,
+      "screeners": [
+        "1-Week Movers >20%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "sector": "Information Technology",
+      "industry": "Semiconductors",
+      "price": 152.55,
+      "ret_1w": 21.52,
+      "ret_1m": -28.6,
+      "ret_3m": -30.83,
+      "ret_6m": -31.85,
+      "avg_vol": 362042250,
+      "screeners": [
+        "1-Week Movers >20%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
       "ticker": "CHTR",
       "company": "Charter Communications",
       "sector": "Communication Services",
       "industry": "Cable & Satellite",
-      "price": 153.87,
-      "ret_1w": 15.54,
-      "ret_1m": 46.0,
-      "ret_3m": 0.16,
-      "ret_6m": 6.82,
-      "avg_vol": 3126150,
+      "price": 150.23,
+      "ret_1w": 16.7,
+      "ret_1m": 37.83,
+      "ret_3m": -1.45,
+      "ret_6m": 5.35,
+      "avg_vol": 3565315,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -83,7 +155,7 @@
     }
   ],
   "high_confluence_count": 1,
-  "in_top_sector_count": 2,
+  "in_top_sector_count": 6,
   "universe_size": 499,
   "source": "yfinance (S&P 500)"
 }
