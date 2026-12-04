@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T07:45:31.956117+11:00",
+  "generated_at": "2026-12-04T21:27:03.034515+11:00",
   "mmtw_proxy": {
-    "mmtw_proxy": 64.0,
-    "above_count": 64,
+    "mmtw_proxy": 65.0,
+    "above_count": 65,
     "valid_count": 100,
     "signal": "HEALTHY \u2014 Uptrend participation broad",
     "note": "Sampled 100 of 503 S&P 500 components"
@@ -17,12 +17,12 @@
     "source": "yfinance"
   },
   "mco_mcsi": {
-    "mco": 1.73,
-    "mcsi": -12.76,
-    "mco_1sigma_plus": 2.3,
-    "mco_1sigma_minus": -2.3,
-    "mco_2sigma_plus": 4.6,
-    "mco_2sigma_minus": -4.6,
+    "mco": 1.88,
+    "mcsi": -12.62,
+    "mco_1sigma_plus": 2.32,
+    "mco_1sigma_minus": -2.32,
+    "mco_2sigma_plus": 4.64,
+    "mco_2sigma_minus": -4.64,
     "mcsi_10ma": -17.45,
     "mcsi_above_10ma": true,
     "mcsi_curling_up": false,
@@ -30,18 +30,18 @@
     "mco_signal": "NEUTRAL \u2014 Normal conditions",
     "mcsi_signal": "ABOVE 10MA \u2014 Participation confirmed",
     "mco_history": [
-      -1.19,
-      -1.1,
+      -1.18,
+      -1.09,
       2.29,
       0.67,
       2.68,
       1.09,
       0.32,
       -2.89,
-      -4.97,
+      -4.96,
       -4.02,
       -7.09,
-      -9.18,
+      -9.17,
       -4.12,
       -2.72,
       -1.31,
@@ -49,15 +49,15 @@
       2.0,
       2.81,
       2.29,
-      1.73
+      1.88
     ],
     "universe_size": 100
   },
-  "breadth_score": 76.2,
+  "breadth_score": 77.1,
   "breadth_summary": "BULLISH",
   "breadth_factors": [
-    "$MMTW: 64.0%",
-    "MCO: 1.73",
+    "$MMTW: 65.0%",
+    "MCO: 1.88",
     "MCSI above 10MA"
   ]
 }
