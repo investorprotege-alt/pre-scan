@@ -1,26 +1,29 @@
 {
-  "generated_at": "2026-12-08T13:02:04.452724+11:00",
+  "generated_at": "2026-12-08T17:55:32.535478+11:00",
   "mmtw_proxy": {
-    "mmtw_proxy": null,
-    "error": "no valid data"
+    "mmtw_proxy": 54.0,
+    "above_count": 54,
+    "valid_count": 100,
+    "signal": "HEALTHY \u2014 Uptrend participation broad",
+    "note": "Sampled 100 of 503 S&P 500 components"
   },
   "nh_nl": {
-    "new_highs": 0,
-    "new_lows": 0,
-    "nh_nl_ratio": 0.0,
-    "total_checked": 0,
-    "signal": "WEAK \u2014 More new lows than highs",
+    "new_highs": 3,
+    "new_lows": 1,
+    "nh_nl_ratio": 3.0,
+    "total_checked": 100,
+    "signal": "STRONG \u2014 NH/NL ratio bullish",
     "note": "Sampled 100 tickers, within 1% of 52-week range",
     "source": "yfinance"
   },
   "mco_mcsi": {
-    "mco": 0.59,
-    "mcsi": -11.36,
-    "mco_1sigma_plus": 2.28,
-    "mco_1sigma_minus": -2.28,
+    "mco": -1.36,
+    "mcsi": -13.31,
+    "mco_1sigma_plus": 2.29,
+    "mco_1sigma_minus": -2.29,
     "mco_2sigma_plus": 4.57,
     "mco_2sigma_minus": -4.57,
-    "mcsi_10ma": -17.43,
+    "mcsi_10ma": -17.63,
     "mcsi_above_10ma": true,
     "mcsi_curling_up": false,
     "mcsi_curling_down": false,
@@ -46,14 +49,15 @@
       2.28,
       1.82,
       0.62,
-      0.59
+      -1.36
     ],
     "universe_size": 100
   },
-  "breadth_score": 46.9,
+  "breadth_score": 62.1,
   "breadth_summary": "NEUTRAL",
   "breadth_factors": [
-    "MCO: 0.59",
+    "$MMTW: 54.0%",
+    "MCO: -1.36",
     "MCSI above 10MA"
   ]
 }
