@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-08T13:02:25.120623+11:00",
+  "generated_at": "2026-12-09T10:35:19.139152+11:00",
   "screener_breakdown": {
-    "1-Week Movers >20%": 7,
-    "1-Month Movers >30%": 3,
-    "3-Month Movers >50%": 2,
-    "6-Month Movers >100%": 3,
+    "1-Week Movers >20%": 3,
+    "1-Month Movers >30%": 6,
+    "3-Month Movers >50%": 3,
+    "6-Month Movers >100%": 1,
     "Daily Pullback-to-MA": 0
   },
   "combined_candidates": [
@@ -13,206 +13,170 @@
       "company": "Fortinet",
       "sector": "Information Technology",
       "industry": "Systems Software",
-      "price": 178.25,
-      "ret_1w": 27.8,
-      "ret_1m": 37.76,
-      "ret_3m": 14.05,
-      "ret_6m": 23.2,
-      "avg_vol": 5554080,
+      "price": 184.55,
+      "ret_1w": 26.84,
+      "ret_1m": 55.3,
+      "ret_3m": 17.39,
+      "ret_6m": 33.36,
+      "avg_vol": 5777357,
       "screeners": [
         "1-Week Movers >20%",
         "1-Month Movers >30%"
       ],
       "screener_count": 2,
       "high_confluence": true,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "PANW",
-      "company": "Palo Alto Networks",
-      "sector": "Information Technology",
-      "industry": "Systems Software",
-      "price": 466.61,
-      "ret_1w": 27.22,
-      "ret_1m": 34.07,
-      "ret_3m": 40.01,
-      "ret_6m": 71.52,
-      "avg_vol": 8907440,
-      "screeners": [
-        "1-Week Movers >20%",
-        "1-Month Movers >30%"
-      ],
-      "screener_count": 2,
-      "high_confluence": true,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "SN",
-      "company": "SharkNinja",
-      "sector": "Consumer Discretionary",
-      "industry": "Household Appliances",
-      "price": 262.71,
-      "ret_1w": 10.86,
-      "ret_1m": 19.82,
-      "ret_3m": 51.52,
-      "ret_6m": 119.25,
-      "avg_vol": 2449000,
-      "screeners": [
-        "3-Month Movers >50%",
-        "6-Month Movers >100%"
-      ],
-      "screener_count": 2,
-      "high_confluence": true,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "MRNA",
-      "company": "Moderna",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "price": 253.34,
-      "ret_1w": 10.8,
-      "ret_1m": -1.95,
-      "ret_3m": 74.06,
-      "ret_6m": 434.02,
-      "avg_vol": 10066210,
-      "screeners": [
-        "3-Month Movers >50%",
-        "6-Month Movers >100%"
-      ],
-      "screener_count": 2,
-      "high_confluence": true,
       "in_top_sector": false
-    },
-    {
-      "ticker": "BE",
-      "company": "Bloom Energy",
-      "sector": "Industrials",
-      "industry": "Electrical Components & Equipment",
-      "price": 215.51,
-      "ret_1w": 32.2,
-      "ret_1m": 7.54,
-      "ret_3m": -14.77,
-      "ret_6m": -18.25,
-      "avg_vol": 18299260,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": false
-    },
-    {
-      "ticker": "CRWD",
-      "company": "CrowdStrike",
-      "sector": "Information Technology",
-      "industry": "Systems Software",
-      "price": 267.31,
-      "ret_1w": 23.07,
-      "ret_1m": 10.92,
-      "ret_3m": 25.44,
-      "ret_6m": 59.35,
-      "avg_vol": 12708155,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
     },
     {
       "ticker": "FFIV",
       "company": "F5, Inc.",
       "sector": "Information Technology",
       "industry": "Communications Equipment",
-      "price": 395.9,
-      "ret_1w": 22.62,
-      "ret_1m": 20.07,
-      "ret_3m": 1.39,
-      "ret_6m": 0.65,
-      "avg_vol": 948970,
+      "price": 412.53,
+      "ret_1w": 23.78,
+      "ret_1m": 32.71,
+      "ret_3m": 1.95,
+      "ret_6m": 4.38,
+      "avg_vol": 1061241,
       "screeners": [
-        "1-Week Movers >20%"
+        "1-Week Movers >20%",
+        "1-Month Movers >30%"
       ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
+      "screener_count": 2,
+      "high_confluence": true,
+      "in_top_sector": false
     },
     {
-      "ticker": "AKAM",
-      "company": "Akamai Technologies",
-      "sector": "Information Technology",
-      "industry": "Internet Services & Infrastructure",
-      "price": 108.82,
-      "ret_1w": 20.08,
-      "ret_1m": 26.64,
-      "ret_3m": 3.42,
-      "ret_6m": -27.12,
-      "avg_vol": 7631360,
+      "ticker": "CHTR",
+      "company": "Charter Communications",
+      "sector": "Communication Services",
+      "industry": "Cable & Satellite",
+      "price": 178.39,
+      "ret_1w": 21.47,
+      "ret_1m": 51.09,
+      "ret_3m": 33.24,
+      "ret_6m": 31.78,
+      "avg_vol": 3450218,
       "screeners": [
-        "1-Week Movers >20%"
+        "1-Week Movers >20%",
+        "1-Month Movers >30%"
       ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
+      "screener_count": 2,
+      "high_confluence": true,
+      "in_top_sector": false
     },
     {
-      "ticker": "SNDK",
-      "company": "Sandisk",
-      "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "price": 102.46,
-      "ret_1w": 20.03,
-      "ret_1m": -20.99,
-      "ret_3m": -52.89,
-      "ret_6m": -47.43,
-      "avg_vol": 121119490,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "CRL",
-      "company": "Charles River Laboratories",
+      "ticker": "MRNA",
+      "company": "Moderna",
       "sector": "Health Care",
-      "industry": "Life Sciences Tools & Services",
-      "price": 363.49,
-      "ret_1w": 7.74,
-      "ret_1m": 11.4,
-      "ret_3m": 25.99,
-      "ret_6m": 100.45,
-      "avg_vol": 787450,
+      "industry": "Biotechnology",
+      "price": 256.68,
+      "ret_1w": 7.61,
+      "ret_1m": 0.98,
+      "ret_3m": 89.28,
+      "ret_6m": 437.77,
+      "avg_vol": 9162990,
       "screeners": [
+        "3-Month Movers >50%",
         "6-Month Movers >100%"
+      ],
+      "screener_count": 2,
+      "high_confluence": true,
+      "in_top_sector": false
+    },
+    {
+      "ticker": "PANW",
+      "company": "Palo Alto Networks",
+      "sector": "Information Technology",
+      "industry": "Systems Software",
+      "price": 471.11,
+      "ret_1w": 18.5,
+      "ret_1m": 50.11,
+      "ret_3m": 40.59,
+      "ret_6m": 80.83,
+      "avg_vol": 9263703,
+      "screeners": [
+        "1-Month Movers >30%"
       ],
       "screener_count": 1,
       "high_confluence": false,
       "in_top_sector": false
     },
     {
-      "ticker": "APP",
-      "company": "AppLovin",
-      "sector": "Communication Services",
-      "industry": "Advertising",
-      "price": 387.49,
-      "ret_1w": -2.94,
-      "ret_1m": 42.59,
-      "ret_3m": 20.88,
-      "ret_6m": -30.46,
-      "avg_vol": 4815580,
+      "ticker": "AKAM",
+      "company": "Akamai Technologies",
+      "sector": "Information Technology",
+      "industry": "Internet Services & Infrastructure",
+      "price": 113.62,
+      "ret_1w": 17.74,
+      "ret_1m": 36.74,
+      "ret_3m": 2.59,
+      "ret_6m": -17.55,
+      "avg_vol": 7085365,
       "screeners": [
         "1-Month Movers >30%"
       ],
       "screener_count": 1,
       "high_confluence": false,
-      "in_top_sector": true
+      "in_top_sector": false
+    },
+    {
+      "ticker": "OKTA",
+      "company": "Okta, Inc.",
+      "sector": "Information Technology",
+      "industry": "Application Software",
+      "price": 223.47,
+      "ret_1w": 8.33,
+      "ret_1m": 32.47,
+      "ret_3m": 29.37,
+      "ret_6m": 86.29,
+      "avg_vol": 3941331,
+      "screeners": [
+        "1-Month Movers >30%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": false
+    },
+    {
+      "ticker": "SN",
+      "company": "SharkNinja",
+      "sector": "Consumer Discretionary",
+      "industry": "Household Appliances",
+      "price": 254.95,
+      "ret_1w": 6.04,
+      "ret_1m": 14.35,
+      "ret_3m": 50.59,
+      "ret_6m": 98.44,
+      "avg_vol": 2481017,
+      "screeners": [
+        "3-Month Movers >50%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": false
+    },
+    {
+      "ticker": "PTC",
+      "company": "PTC Inc.",
+      "sector": "Information Technology",
+      "industry": "Application Software",
+      "price": 196.9,
+      "ret_1w": 0.28,
+      "ret_1m": 0.94,
+      "ret_3m": 52.77,
+      "ret_6m": 43.75,
+      "avg_vol": 1465101,
+      "screeners": [
+        "3-Month Movers >50%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": false
     }
   ],
   "high_confluence_count": 4,
-  "in_top_sector_count": 8,
+  "in_top_sector_count": 0,
   "universe_size": 500,
   "source": "yfinance (S&P 500)"
 }
