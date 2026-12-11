@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-10T14:04:43.905255+11:00",
+  "generated_at": "2026-12-11T16:54:03.175684+11:00",
   "screener_breakdown": {
-    "1-Week Movers >20%": 1,
-    "1-Month Movers >30%": 5,
+    "1-Week Movers >20%": 0,
+    "1-Month Movers >30%": 3,
     "3-Month Movers >50%": 3,
     "6-Month Movers >100%": 1,
     "Daily Pullback-to-MA": 0
@@ -13,12 +13,12 @@
       "company": "Moderna",
       "sector": "Health Care",
       "industry": "Biotechnology",
-      "price": 250.36,
-      "ret_1w": -0.91,
-      "ret_1m": -6.93,
-      "ret_3m": 83.25,
-      "ret_6m": 444.38,
-      "avg_vol": 8920665,
+      "price": 238.7,
+      "ret_1w": -2.95,
+      "ret_1m": -4.84,
+      "ret_3m": 65.8,
+      "ret_6m": 380.86,
+      "avg_vol": 8773045,
       "screeners": [
         "3-Month Movers >50%",
         "6-Month Movers >100%"
@@ -28,52 +28,16 @@
       "in_top_sector": false
     },
     {
-      "ticker": "FFIV",
-      "company": "F5, Inc.",
-      "sector": "Information Technology",
-      "industry": "Communications Equipment",
-      "price": 401.31,
-      "ret_1w": 20.98,
-      "ret_1m": 26.3,
-      "ret_3m": 0.71,
-      "ret_6m": 2.7,
-      "avg_vol": 1102175,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": false
-    },
-    {
-      "ticker": "AKAM",
-      "company": "Akamai Technologies",
-      "sector": "Information Technology",
-      "industry": "Internet Services & Infrastructure",
-      "price": 113.8,
-      "ret_1w": 19.83,
-      "ret_1m": 41.74,
-      "ret_3m": 6.23,
-      "ret_6m": -12.44,
-      "avg_vol": 6240140,
-      "screeners": [
-        "1-Month Movers >30%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": false
-    },
-    {
       "ticker": "CHTR",
       "company": "Charter Communications",
       "sector": "Communication Services",
       "industry": "Cable & Satellite",
-      "price": 182.07,
-      "ret_1w": 19.55,
-      "ret_1m": 50.22,
-      "ret_3m": 29.53,
-      "ret_6m": 32.14,
-      "avg_vol": 3464110,
+      "price": 174.56,
+      "ret_1w": 15.63,
+      "ret_1m": 30.21,
+      "ret_3m": 19.75,
+      "ret_6m": 25.46,
+      "avg_vol": 3432845,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -86,48 +50,12 @@
       "company": "Fortinet",
       "sector": "Information Technology",
       "industry": "Systems Software",
-      "price": 175.81,
-      "ret_1w": 18.92,
-      "ret_1m": 43.55,
-      "ret_3m": 10.68,
-      "ret_6m": 26.59,
-      "avg_vol": 5832705,
-      "screeners": [
-        "1-Month Movers >30%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": false
-    },
-    {
-      "ticker": "AXON",
-      "company": "Axon Enterprise",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "price": 409.9,
-      "ret_1w": 15.48,
-      "ret_1m": 35.2,
-      "ret_3m": -14.4,
-      "ret_6m": -8.42,
-      "avg_vol": 1592815,
-      "screeners": [
-        "1-Month Movers >30%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": false
-    },
-    {
-      "ticker": "PANW",
-      "company": "Palo Alto Networks",
-      "sector": "Information Technology",
-      "industry": "Systems Software",
-      "price": 455.87,
-      "ret_1w": 12.68,
-      "ret_1m": 37.77,
-      "ret_3m": 34.68,
-      "ret_6m": 73.19,
-      "avg_vol": 9451525,
+      "price": 171.39,
+      "ret_1w": 4.14,
+      "ret_1m": 38.7,
+      "ret_3m": 9.82,
+      "ret_6m": 18.15,
+      "avg_vol": 5886605,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -140,12 +68,12 @@
       "company": "PTC Inc.",
       "sector": "Information Technology",
       "industry": "Application Software",
-      "price": 196.85,
-      "ret_1w": -0.02,
-      "ret_1m": 0.5,
-      "ret_3m": 52.93,
-      "ret_6m": 45.73,
-      "avg_vol": 1432970,
+      "price": 196.18,
+      "ret_1w": -0.21,
+      "ret_1m": -0.19,
+      "ret_3m": 50.01,
+      "ret_6m": 65.71,
+      "avg_vol": 1465815,
       "screeners": [
         "3-Month Movers >50%"
       ],
@@ -158,14 +86,32 @@
       "company": "SharkNinja",
       "sector": "Consumer Discretionary",
       "industry": "Household Appliances",
-      "price": 248.93,
-      "ret_1w": -2.78,
-      "ret_1m": 8.46,
-      "ret_3m": 53.11,
-      "ret_6m": 94.14,
-      "avg_vol": 2529665,
+      "price": 246.83,
+      "ret_1w": -4.33,
+      "ret_1m": 8.98,
+      "ret_3m": 53.5,
+      "ret_6m": 82.04,
+      "avg_vol": 2545350,
       "screeners": [
         "3-Month Movers >50%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": false
+    },
+    {
+      "ticker": "PANW",
+      "company": "Palo Alto Networks",
+      "sector": "Information Technology",
+      "industry": "Systems Software",
+      "price": 439.12,
+      "ret_1w": -4.93,
+      "ret_1m": 34.55,
+      "ret_3m": 32.81,
+      "ret_6m": 57.09,
+      "avg_vol": 9532345,
+      "screeners": [
+        "1-Month Movers >30%"
       ],
       "screener_count": 1,
       "high_confluence": false,
