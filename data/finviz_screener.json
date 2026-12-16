@@ -1,43 +1,24 @@
 {
-  "generated_at": "2026-12-16T16:58:21.896111+11:00",
+  "generated_at": "2026-12-17T08:05:42.541797+11:00",
   "screener_breakdown": {
     "1-Week Movers >20%": 0,
-    "1-Month Movers >30%": 2,
-    "3-Month Movers >50%": 1,
+    "1-Month Movers >30%": 4,
+    "3-Month Movers >50%": 0,
     "6-Month Movers >100%": 1,
     "Daily Pullback-to-MA": 0
   },
   "combined_candidates": [
     {
-      "ticker": "MRNA",
-      "company": "Moderna",
-      "sector": "Health Care",
-      "industry": "Biotechnology",
-      "price": 227.18,
-      "ret_1w": -12.08,
-      "ret_1m": -1.8,
-      "ret_3m": 58.01,
-      "ret_6m": 335.79,
-      "avg_vol": 8817150,
-      "screeners": [
-        "3-Month Movers >50%",
-        "6-Month Movers >100%"
-      ],
-      "screener_count": 2,
-      "high_confluence": true,
-      "in_top_sector": false
-    },
-    {
-      "ticker": "CHTR",
-      "company": "Charter Communications",
-      "sector": "Communication Services",
-      "industry": "Cable & Satellite",
-      "price": 174.55,
-      "ret_1w": 9.08,
-      "ret_1m": 31.58,
-      "ret_3m": 23.62,
-      "ret_6m": 21.46,
-      "avg_vol": 3405270,
+      "ticker": "FFIV",
+      "company": "F5, Inc.",
+      "sector": "Information Technology",
+      "industry": "Communications Equipment",
+      "price": 436.95,
+      "ret_1w": 8.88,
+      "ret_1m": 43.41,
+      "ret_3m": 0.54,
+      "ret_6m": 13.53,
+      "avg_vol": 1269436,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -50,22 +31,76 @@
       "company": "Palo Alto Networks",
       "sector": "Information Technology",
       "industry": "Systems Software",
-      "price": 430.13,
-      "ret_1w": -5.5,
-      "ret_1m": 33.31,
-      "ret_3m": 14.67,
-      "ret_6m": 51.17,
-      "avg_vol": 9676465,
+      "price": 455.27,
+      "ret_1w": -0.13,
+      "ret_1m": 44.03,
+      "ret_3m": 21.39,
+      "ret_6m": 61.37,
+      "avg_vol": 9697675,
       "screeners": [
         "1-Month Movers >30%"
       ],
       "screener_count": 1,
       "high_confluence": false,
       "in_top_sector": true
+    },
+    {
+      "ticker": "FTNT",
+      "company": "Fortinet",
+      "sector": "Information Technology",
+      "industry": "Systems Software",
+      "price": 174.13,
+      "ret_1w": -0.96,
+      "ret_1m": 41.26,
+      "ret_3m": 0.9,
+      "ret_6m": 20.81,
+      "avg_vol": 6215924,
+      "screeners": [
+        "1-Month Movers >30%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "AKAM",
+      "company": "Akamai Technologies",
+      "sector": "Information Technology",
+      "industry": "Internet Services & Infrastructure",
+      "price": 110.35,
+      "ret_1w": -3.03,
+      "ret_1m": 31.13,
+      "ret_3m": 3.05,
+      "ret_6m": -13.69,
+      "avg_vol": 6157764,
+      "screeners": [
+        "1-Month Movers >30%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "MRNA",
+      "company": "Moderna",
+      "sector": "Health Care",
+      "industry": "Biotechnology",
+      "price": 220.83,
+      "ret_1w": -11.8,
+      "ret_1m": 2.58,
+      "ret_3m": 39.7,
+      "ret_6m": 257.33,
+      "avg_vol": 8651528,
+      "screeners": [
+        "6-Month Movers >100%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": false
     }
   ],
-  "high_confluence_count": 1,
-  "in_top_sector_count": 2,
+  "high_confluence_count": 0,
+  "in_top_sector_count": 4,
   "universe_size": 500,
   "source": "yfinance (S&P 500)"
 }
