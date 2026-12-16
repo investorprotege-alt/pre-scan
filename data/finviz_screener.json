@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T21:06:12.432295+11:00",
+  "generated_at": "2026-12-16T16:58:21.896111+11:00",
   "screener_breakdown": {
     "1-Week Movers >20%": 0,
     "1-Month Movers >30%": 2,
@@ -61,11 +61,11 @@
       ],
       "screener_count": 1,
       "high_confluence": false,
-      "in_top_sector": false
+      "in_top_sector": true
     }
   ],
   "high_confluence_count": 1,
-  "in_top_sector_count": 1,
+  "in_top_sector_count": 2,
   "universe_size": 500,
   "source": "yfinance (S&P 500)"
 }
