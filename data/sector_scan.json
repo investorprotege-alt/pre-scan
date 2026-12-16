@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-16T16:57:53.311230+11:00",
+  "generated_at": "2026-12-16T20:21:38.921446+11:00",
   "market_regime": {
     "regime": "BEAR / BREAKDOWN \u2014 Preserve capital",
     "exposure_phase": "Breakdown",
-    "vix": 25.4,
+    "vix": 24.36,
     "vix_regime": "ELEVATED \u2014 Caution",
     "spy_above_200sma": false,
     "spy_above_50sma": false
@@ -276,14 +276,14 @@
     {
       "ticker": "^VIX",
       "name": "VIX",
-      "price": 25.4,
-      "sma50": 21.0188,
+      "price": 24.36,
+      "sma50": 20.998,
       "sma200": null,
       "above_50sma": true,
       "above_200sma": null,
-      "1w_roc": 16.35,
-      "1m_roc": 10.87,
-      "atr_mult_from_50sma": 0.89
+      "1w_roc": 11.59,
+      "1m_roc": 6.33,
+      "atr_mult_from_50sma": 1.06
     }
   ],
   "commodities": [
@@ -291,90 +291,90 @@
       "ticker": "GC=F",
       "name": "Gold",
       "leveraged_etf": "NUGT",
-      "price": 3702.2,
-      "1w_roc": -2.62,
-      "1m_roc": -3.91,
+      "price": 3681.3,
+      "1w_roc": -3.17,
+      "1m_roc": -4.46,
       "above_50sma": false,
       "above_200sma": null,
-      "ema21": 3759.1518,
-      "sma50": 3912.482
+      "ema21": 3757.2518,
+      "sma50": 3912.064
     },
     {
       "ticker": "CL=F",
       "name": "Crude Oil",
       "leveraged_etf": "UCO",
-      "price": 76.37,
-      "1w_roc": -6.88,
-      "1m_roc": -10.91,
+      "price": 76.45,
+      "1w_roc": -6.78,
+      "1m_roc": -10.81,
       "above_50sma": false,
       "above_200sma": null,
-      "ema21": 82.3376,
-      "sma50": 89.561
+      "ema21": 82.3449,
+      "sma50": 89.5626
     },
     {
       "ticker": "SI=F",
       "name": "Silver",
       "leveraged_etf": "AGQ",
-      "price": 42.555,
-      "1w_roc": -6.4,
-      "1m_roc": -9.04,
+      "price": 42.155,
+      "1w_roc": -7.28,
+      "1m_roc": -9.9,
       "above_50sma": false,
       "above_200sma": null,
-      "ema21": 44.7532,
-      "sma50": 49.7122
+      "ema21": 44.7169,
+      "sma50": 49.7042
     },
     {
       "ticker": "NG=F",
       "name": "Natural Gas",
       "leveraged_etf": "BOIL",
-      "price": 3.896,
-      "1w_roc": 6.8,
-      "1m_roc": 24.79,
+      "price": 3.932,
+      "1w_roc": 7.79,
+      "1m_roc": 25.94,
       "above_50sma": true,
       "above_200sma": null,
-      "ema21": 3.5938,
-      "sma50": 3.2487
+      "ema21": 3.5971,
+      "sma50": 3.2494
     }
   ],
   "fx": [
     {
       "ticker": "AUDUSD=X",
       "name": "AUD/USD",
-      "price": 0.642,
-      "1w_roc": -2.39,
-      "1m_roc": -4.71,
+      "price": 0.6401,
+      "1w_roc": -2.67,
+      "1m_roc": -4.99,
       "above_200sma": null
     },
     {
       "ticker": "DX-Y.NYB",
       "name": "DXY (US Dollar Index)",
-      "price": 106.005,
-      "1w_roc": 1.21,
-      "1m_roc": 2.51,
+      "price": 106.266,
+      "1w_roc": 1.46,
+      "1m_roc": 2.76,
       "above_200sma": null
     },
     {
       "ticker": "EURUSD=X",
       "name": "EUR/USD",
-      "price": 1.0743,
-      "1w_roc": -1.13,
-      "1m_roc": -2.32,
+      "price": 1.0716,
+      "1w_roc": -1.38,
+      "1m_roc": -2.57,
       "above_200sma": null
     },
     {
       "ticker": "GBPUSD=X",
       "name": "GBP/USD",
-      "price": 1.2815,
-      "1w_roc": -1.54,
-      "1m_roc": -2.8,
+      "price": 1.2777,
+      "1w_roc": -1.84,
+      "1m_roc": -3.09,
       "above_200sma": null
     },
     {
       "ticker": "JPY=X",
       "name": "USD/JPY",
-      "price": 161.938,
-      "1w_roc": 0.75,
-      "1m_roc": 1.51,
+      "price": 162.083,
+      "1w_roc": 0.84,
+      "1m_roc": 1.6,
       "above_200sma": null
     }
   ],
