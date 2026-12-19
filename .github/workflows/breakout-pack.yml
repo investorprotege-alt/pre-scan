@@ -1,0 +1,65 @@
+name: Weekly Breakout Chart Pack
+
+# Grows data/breakout_pack.json, the chart deck for game/index.html.
+# Scans S&P 500 + Nasdaq 100 + the watchlist for base breakouts and pullback buys,
+# adds the new ones to the pack, and drops any chart that fails game/reconcile.py.
+on:
+  schedule:
+    - cron: '30 21 * * 6'    # Saturday 21:30 UTC, after the RS ranker
+  workflow_dispatch:
+    inputs:
+      universe:
+        description: 'Universes (watchlist, rs, sp500, ndx)'
+        default: 'sp500,ndx,watchlist'
+      years:
+        description: 'Years of history to scan'
+        default: '5'
+      max_per_ticker:
+        description: 'Most charts per ticker'
+        default: '6'
+
+jobs:
+  build-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build the pack
+        run: |
+          python game/build_pack.py \
+            --universe "${{ github.event.inputs.universe || 'sp500,ndx,watchlist' }}" \
+            --years "${{ github.event.inputs.years || '5' }}" \
+            --max-per-ticker "${{ github.event.inputs.max_per_ticker || '6' }}" \
+            --names \
+            --merge data/breakout_pack.json \
+            --out data/breakout_pack.json
+
+      - name: Reconcile the pack
+        run: python game/reconcile.py data/breakout_pack.json
+
+      - name: Commit the pack
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}
+          git add data/breakout_pack.json
+          git diff --staged --quiet || git commit -m "chore: grow breakout chart pack [skip ci]"
+          git pull --rebase -X theirs origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

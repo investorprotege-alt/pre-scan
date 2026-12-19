@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tape test</title>
+<meta name="claude:search" content="A stock chart trading game: each round deals a real or synthetic breakout chart with the symbol hidden and prices rescaled, and you buy over the pivot with a stop and a risk size, or pass. The tape then plays forward day by day while you sell or raise the stop, and the reveal scores you in R against a by-the-book trade. Light aluminium instrument look with an orange pointer. Like a chart reading drill, trading simulator or swing trading flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1e21);--ink:light-dark(#0b0b0c,#f2f2f3);--dim:light-dark(#5d6168,#a1a5ad);--line:light-dark(#cfd1d5,#2e3035);--acc:#ff4f00;--up:light-dark(#17804f,#3ccf8e);--dn:light-dark(#d1361b,#ff6b4f);--grid:light-dark(#dcdee1,#24262a);--chart:light-dark(#fbfbfc,#0f1012);--rs:light-dark(#2f6fde,#7aa7ff);--s50:light-dark(#8b3fd0,#c08cff);--s200:light-dark(#0b0b0c,#e7e7ea);--e21:light-dark(#d98a00,#ffb547);--e10:light-dark(#9aa0a8,#6d727a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header,main,footer{padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;padding-top:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+h1+p{margin:2px 0 0;color:var(--dim);max-width:52ch}
+.ttl{flex:1 1 320px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 26px}
+.stat b{display:block;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:13px;color:var(--dim)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;padding-top:16px;padding-bottom:16px;max-width:1500px;margin:0 auto}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.chartbox{background:var(--chart);border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px;position:relative}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:baseline;margin:0 4px 6px}
+.chead b{font-size:22px;font-weight:700}
+.chead span{color:var(--dim);font-size:14px}
+canvas{display:block;width:100%;height:clamp(340px,62vh,640px);touch-action:pan-y;cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--dim);margin:6px 4px 0}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{margin:0 0 8px;font-size:18px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:14px}
+.facts div span{display:block;color:var(--dim);font-size:13px}
+.facts div b{font-weight:500;font-variant-numeric:tabular-nums}
+label{display:block;font-size:13px;color:var(--dim);margin:10px 0 4px}
+select,button,input[type=file]{font:inherit;font-size:16px}
+input[type=file]{max-width:100%;width:100%}
+select{width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--chart);color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--chart);color:var(--ink);cursor:pointer;font-weight:500}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+button.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row>button{flex:1 1 auto}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:8px 6px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sizing{font-size:14px;color:var(--dim);margin-top:8px;font-variant-numeric:tabular-nums}
+.events{font-size:15px;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--chart);border:1px solid var(--line);min-height:40px}
+.pos{font-variant-numeric:tabular-nums;font-size:15px}
+.good{color:var(--up)}.bad{color:var(--dn)}.acc{color:var(--acc)}
+.verdict{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+ul.checks{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+ul.checks li{padding:3px 0 3px 22px;position:relative}
+ul.checks li::before{content:"";position:absolute;left:2px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--dn)}
+ul.checks li.ok::before{background:var(--up)}
+.coach{margin-top:10px;padding-left:10px;border-left:3px solid var(--acc);font-size:15px}
+.lower{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+@media(max-width:960px){.lower{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--dim);font-weight:500;font-size:13px}
+.bars div{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.bars i{display:block;height:12px;border-radius:3px;background:var(--acc)}
+.bars span{width:64px;color:var(--dim);flex:none}
+.note{font-size:14px;color:var(--dim)}
+footer{max-width:1500px;margin:0 auto;padding-bottom:28px;font-size:13px;color:var(--dim)}
+kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;color:var(--dim)}
+.go kbd,.ink kbd{color:inherit;border-color:currentColor;opacity:.75}
+svg.eq{display:block;width:100%;height:120px}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl">
+    <h1>Tape test</h1>
+    <p>Buy over the pivot or pass. Symbol hidden and prices rescaled until the reveal.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <section>
+    <div class="chartbox">
+      <div class="chead"><b id="sym">&nbsp;</b><span id="sub"></span></div>
+      <canvas id="cv" aria-label="Price chart"></canvas>
+      <div class="legend">
+        <span><i style="background:var(--e10)"></i>10 EMA</span><span><i style="background:var(--e21)"></i>21 EMA</span>
+        <span><i style="background:var(--s50)"></i>50-day</span><span><i style="background:var(--s200)"></i>200-day</span>
+        <span><i style="background:var(--rs)"></i>RS line vs benchmark</span><span><i style="background:var(--acc)"></i>Pivot and buy range</span>
+      </div>
+    </div>
+  </section>
+  <aside id="side"></aside>
+  <div class="lower">
+    <div class="card">
+      <h2>This session</h2>
+      <svg class="eq" id="eq" role="img" aria-label="Equity curve"></svg>
+      <div class="scroll"><table id="log"><thead><tr><th>#</th><th>Chart</th><th>Real</th><th>Kind</th><th>You</th><th>By the book</th><th>Checks</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Deck</h2>
+      <div class="seg" id="decks"></div>
+      <p class="note" id="deckNote"></p>
+      <label for="file">Load a chart pack (.json from build_pack.py)</label>
+      <input type="file" id="file" accept=".json,application/json">
+      <h2 style="margin-top:16px">Career</h2>
+      <div class="bars" id="career"></div>
+      <div class="row"><button id="newSession">New session</button><button id="resetCareer">Reset career</button></div>
+    </div>
+  </div>
+</main>
+<footer>Practice only. Real charts come from past market data; synthetic ones are generated. Results are hypothetical and say nothing about future trades. Not investment advice.</footer>
+<script src="engine.js"></script>
+<script>
+{
+const T = window.Tape, $ = id => document.getElementById(id);
+const PER_SESSION = 10, KEY = 'tape_test_v1';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = x => (x < 0 ? '-$' : '$') + Math.abs(Math.round(x)).toLocaleString('en-US');
+const fR = x => (x >= 0 ? '+' : '') + x.toFixed(2) + 'R';
+const cls = x => x > 0 ? 'good' : x < 0 ? 'bad' : '';
+const px = x => x.toFixed(2);
+
+/* ---------- storage ---------- */
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private window: play on without saving */ } }
+const store = Object.assign({ trades: [], passes: [], sessions: 0, seen: [] }, load());
+
+/* ---------- decks ---------- */
+const decks = { synth: { name: 'Synthetic', setups: null, note: 'Endless generated charts with real-chart shapes. The odds lean on what you can see.' } };
+let deckKey = 'synth';
+const REAL = {};
+function addPack(key, name, pack, src) {
+  const built = String(pack.built || '').slice(0, 10), ok = [], why = {};
+  (pack.setups || []).forEach(s => {
+    let bad = null;
+    if (!s || !Array.isArray(s.b) || !Array.isArray(s.q) || s.q.length !== s.b.length || !(s.bi > 200 && s.bi < s.b.length)) bad = 'malformed';
+    else if (s.z) bad = 'retired';
+    else if (s.b.some(x => !(x[1] >= Math.max(x[0], x[3]) && x[2] <= Math.min(x[0], x[3]) && x[2] > 0))) bad = 'invalid candle';
+    else if (s.b[s.bi][1] < s.p && s.b[s.bi][0] <= s.p) bad = 'never traded over the pivot';
+    else if (built && s.ds && s.ds.length && ymd(s.ds[s.ds.length - 1]) >= built) bad = 'unfinished last bar';
+    if (bad) why[bad] = (why[bad] || 0) + 1; else { ok.push(s); REAL[s.t] = 1; }
+  });
+  const skipped = Object.entries(why).map(([k, v]) => v + ' ' + k).join(', ');
+  decks[key] = { name, setups: ok, note: ok.length + ' charts from ' + src + (skipped ? '. Skipped: ' + skipped + '.' : '. All passed the checks.') };
+  return ok.length;
+}
+function ymd(n) { return '20' + String(Math.floor(n / 10000)).padStart(2, '0') + '-' + String(Math.floor(n / 100) % 100).padStart(2, '0') + '-' + String(n % 100).padStart(2, '0'); }
+
+/* ---------- game state ---------- */
+const G = { phase: 'pick', n: 0, equity: T.START, eq: [T.START], log: [], c: null, day: 0, playing: false, events: [], hover: null, order: [], pos: 0 };
+let timer = null;
+
+function nextSetup() {
+  const d = decks[deckKey];
+  if (!d.setups) { const seed = 1 + Math.floor(Math.random() * 2e9); return T.synth(seed); }
+  if (G.pos >= G.order.length) {
+    const fresh = d.setups.map((s, i) => i).filter(i => store.seen.indexOf(d.setups[i].t + '|' + d.setups[i].d) < 0);
+    G.order = shuffle(fresh.length >= 3 ? fresh : d.setups.map((s, i) => i)); G.pos = 0;
+  }
+  return d.setups[G.order[G.pos++]];
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function deal() {
+  stopPlay();
+  const s = nextSetup(), S = T.prep(s), stops = T.stops(S);
+  G.c = { S, stops, cx: T.context(S), sym: s.syn ? 'Practice ' + (s.syn % 1000) : T.fakeSymbol(Math.floor(Math.random() * 1e9), REAL),
+          stop: (stops.find(x => x.key === 'pdl') || stops[0]).key, risk: 0.5, plan: 'manual', P: null, i: S.bi - 1, decided: null };
+  G.phase = 'pick'; G.day = 0; G.events = []; G.hover = null;
+  render();
+}
+function stopOf(c) { return c.stops.find(x => x.key === c.stop) || c.stops[0]; }
+function sizing(c) { const st = stopOf(c); return T.size(G.equity, c.risk, c.S.plan, st.price); }
+
+function decide(buy) {
+  const c = G.c; if (G.phase !== 'pick') return;
+  c.decided = buy ? 'buy' : 'pass';
+  if (buy && c.S.noFill) { c.decided = 'nofill'; return finish(); }
+  if (buy) { const sz = sizing(c); if (sz.shares < 1) return; c.P = T.open(c.S, sz.shares, stopOf(c).price, c.plan); }
+  if (!buy) return finish();
+  G.phase = 'play'; c.i = c.S.bi; dayFor(c);
+  if (c.P.done) return finish();
+  render();
+}
+function dayFor(c) {
+  const { S, P, i } = c;
+  if (T.step(S, P, i)) { G.events.push(P.why + ' at ' + px(P.marks[P.marks.length - 1].p)); return; }
+  const ev = T.runPlan(S, P, i);
+  if (ev === 'trim') G.events.push('sold half at +2R');
+  if (P.done) { G.events.push(P.why); return; }
+  if (P.plan === 'manual') {
+    const r = T.openR(S, P, i);
+    if (!P.s2 && r >= 2) { P.s2 = 1; G.events.push('up ' + fR(r)); }
+    if (!P.s21 && i > S.bi && S.c[i] < S.e21[i]) { P.s21 = 1; G.events.push('closed under the 21 EMA'); }
+  }
+}
+function advance(n, toEnd) {
+  const c = G.c;
+  for (let k = 0; k < n && !c.P.done && c.i < c.S.last; k++) {
+    G.events = []; c.i++; G.day++; dayFor(c);
+    if (G.events.length && !toEnd) break;
+  }
+  if (c.P.done || c.i >= c.S.last) return finish();
+  if (G.events.length) stopPlay();
+  render();
+}
+function stopPlay() { G.playing = false; if (timer) { clearTimeout(timer); timer = null; } }
+function tick() { timer = null; if (!G.playing || G.phase !== 'play') return; advance(1); if (G.playing && G.phase === 'play') timer = setTimeout(tick, 260); }
+function togglePlay() { if (G.playing) { stopPlay(); render(); } else { G.playing = true; G.events = []; render(); timer = setTimeout(tick, 150); } }
+
+function finish() {
+  stopPlay();
+  const c = G.c, S = c.S;
+  if (c.P) { T.timeOut(S, c.P); c.rv = T.review(S, c.P); c.r = c.rv.r; G.equity += c.P.cash; }
+  c.book = T.book(S); c.best = T.best(S); c.i = S.last;
+  const stPct = c.P ? (1 - c.P.stop0 / S.entry) * 100 : stopOf(c).pct;
+  c.checks = T.checks(S, stPct); c.ok = c.checks.filter(x => x.ok).length; c.stopAdr = stPct / c.cx.adr;
+  G.eq.push(G.equity);
+  const s = S.raw, row = { n: G.n + 1, sym: c.sym, real: s.syn ? 'Synthetic' : s.t, d: s.syn ? '' : s.d, m: s.m || '', you: c.P ? c.r : null, act: c.decided, book: c.book.none ? null : c.book.r, ok: c.ok };
+  G.log.push(row);
+  if (c.P) store.trades.push({ r: c.r, ok: c.ok, book: c.book.r, syn: !!s.syn });
+  else if (!S.noFill) store.passes.push({ ok: c.ok, book: c.book.r, syn: !!s.syn });
+  if (!s.syn) store.seen.push(s.t + '|' + s.d);
+  G.n++; if (G.n >= PER_SESSION) store.sessions++;
+  save(); G.phase = 'reveal'; render(); snap();
+}
+function coach(c) {
+  const S = c.S, b = c.book;
+  if (S.noFill) return (c.decided === 'nofill' ? 'Your buy stop did not fill. ' : '') + 'It opened ' + c.cx.gap.toFixed(1) + '% over the pivot, past the 1% range. No chase, no trade.';
+  if (c.P) {
+    const rv = c.rv;
+    if (c.P.why.indexOf('stopped') === 0 && rv.after != null && rv.after >= 3) return 'Stopped out, then it ran to ' + fR(rv.after) + '. A stop ' + c.stopAdr.toFixed(2) + ' ADR away was tight for this one.';
+    if (c.r <= 0 && rv.mfe >= 2) return 'It was up ' + fR(rv.mfe) + ' and came back as a loss. Raise the stop once it works.';
+    if (c.r > 0 && rv.keep != null && rv.keep < 0.4 && rv.mfe >= 3) return 'It offered ' + fR(rv.mfe) + ' and you kept ' + Math.round(rv.keep * 100) + '%.';
+    if (c.r > 0 && b.r > c.r + 1) return 'A winner, and the book plan made ' + fR(b.r) + '. Let the 21 EMA do the selling.';
+    if (c.r > 0) return 'Paid. ' + c.ok + ' of 6 checks.';
+    if (c.r > -0.6) return 'Small loss. Cutting early keeps the average loss under 1R.';
+    return c.ok + ' of 6 checks, and the stop did its job.';
+  }
+  if (b.r <= 0) return 'Good pass: the book trade lost ' + fR(b.r) + '.';
+  return 'Passed. The book trade made ' + fR(b.r) + (c.ok >= 5 ? ', with ' + c.ok + ' of 6 checks.' : '.');
+}
+
+/* ---------- render ---------- */
+function render() {
+  renderStats(); renderSide(); renderHead(); draw(); renderLog(); renderDeck(); renderCareer();
+}
+function renderStats() {
+  const tr = G.log.filter(x => x.you != null).map(x => x.you), st = T.stats(tr);
+  const items = [['Equity', money(G.equity), cls(G.equity - T.START)], ['Chart', Math.min(G.n + (G.phase === 'reveal' ? 0 : 1), PER_SESSION) + ' of ' + PER_SESSION, ''],
+    ['Win rate', tr.length ? st.win.toFixed(0) + '%' : '-', ''], ['Expectancy', tr.length ? fR(st.exp) : '-', tr.length ? cls(st.exp) : '']];
+  $('stats').innerHTML = items.map(x => '<div class="stat"><b class="' + x[2] + '">' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+}
+function renderHead() {
+  const c = G.c, S = c.S, s = S.raw;
+  if (G.phase === 'reveal') {
+    $('sym').textContent = s.syn ? 'Synthetic chart' : s.t + ' ' + (s.n && s.n !== s.t ? s.n : '');
+    $('sub').textContent = s.syn ? 'Generated practice chart, seed ' + s.syn : 'Buy day ' + s.d + '. Real pivot $' + px(S.pivot / s.k) + (s.k !== 1 ? ', shown x' + s.k : '');
+  } else {
+    $('sym').textContent = c.sym;
+    $('sub').textContent = G.phase === 'pick' ? 'Day before the buy. Pivot ' + px(S.pivot) + ', buy range to ' + px(S.limit) : 'Day ' + G.day + ' of ' + T.DAYS;
+  }
+}
+function fact(k, v) { return '<div><span>' + k + '</span><b>' + v + '</b></div>'; }
+function renderSide() {
+  const c = G.c, S = c.S, cx = c.cx;
+  let h = '';
+  if (G.phase === 'pick') {
+    const sz = sizing(c), st = stopOf(c);
+    h += '<div class="card"><h2>The setup</h2><div class="facts">' + fact('Pivot (prior day high)', px(S.pivot)) + fact('Buy stop', px(S.plan) + ' to ' + px(S.limit)) +
+      fact('ADR, 20 days', cx.adr.toFixed(1) + '%') + fact('Over the 50-day', cx.ext50.toFixed(1) + '%') + fact('Off the base high', cx.offHigh.toFixed(1) + '%') +
+      fact('Volume vs 50-day', Math.round(cx.dry * 100) + '%') + fact('Benchmark', cx.mktUp ? 'Uptrend' : 'Not firm') + fact('Kind', S.raw.m === 'pullback' ? 'Pullback' : 'Base breakout') + '</div></div>';
+    h += '<div class="card"><h2>Your order</h2><label for="stopSel">Stop</label><select id="stopSel">' +
+      c.stops.map(x => '<option value="' + x.key + '"' + (x.key === c.stop ? ' selected' : '') + '>' + esc(x.label) + ': ' + px(x.price) + ' (' + x.pct.toFixed(1) + '%, ' + x.adrs.toFixed(2) + ' ADR)</option>').join('') + '</select>' +
+      '<label>Risk per trade</label><div class="seg" id="riskSeg">' + [0.25, 0.5, 1, 1.5].map(r => '<button data-risk="' + r + '" class="' + (r === c.risk ? 'on' : '') + '">' + r + '%</button>').join('') + '</div>' +
+      '<label for="planSel">Exit plan</label><select id="planSel">' + T.PLANS.map(p => '<option value="' + p.key + '"' + (p.key === c.plan ? ' selected' : '') + '>' + esc(p.label) + '</option>').join('') + '</select>' +
+      '<p class="sizing">' + sz.shares.toLocaleString('en-US') + ' shares, ' + money(sz.shares * S.plan) + ' (' + sz.posPct.toFixed(1) + '% of equity), risking ' + money(sz.risk) + (sz.capped ? '. Capped at ' + T.MAX_POS + '% of equity.' : '.') + '</p>' +
+      '<div class="row"><button id="pass" class="ink">Pass<kbd>P</kbd></button><button id="buy" class="go"' + (sz.shares < 1 ? ' disabled' : '') + '>Buy<kbd>B</kbd></button></div></div>';
+  } else if (G.phase === 'play') {
+    const P = c.P, r = T.openR(S, P, c.i), tg = T.stopTargets(S, P, c.i);
+    h += '<div class="card"><h2>Position</h2><p class="pos">' + P.left.toLocaleString('en-US') + ' shares from ' + px(P.entry) + ', close ' + px(S.c[c.i]) + '<br>Open <b class="' + cls(r) + '">' + fR(r) + '</b> ' + money(T.pnl(S, P, c.i)) + ', stop ' + px(P.stop) + '</p>' +
+      '<div class="events">' + (G.events.length ? esc(G.events.join('. ')) : '<span class="note">Plan: ' + esc(T.PLANS.find(p => p.key === P.plan).label) + '</span>') + '</div>' +
+      '<div class="row"><button id="day" class="ink">Next day<kbd>N</kbd></button><button id="play">' + (G.playing ? 'Pause' : 'Play') + '<kbd>Space</kbd></button><button id="end">To the end<kbd>E</kbd></button></div>' +
+      '<div class="row"><button id="sellHalf">Sell half</button><button id="sellAll" class="go">Sell all<kbd>S</kbd></button></div>' +
+      '<label for="stopTo">Raise the stop</label><select id="stopTo"><option value="">Keep ' + px(P.stop) + '</option>' + tg.map(t => '<option value="' + t.price + '"' + (t.price < P.stop || t.price >= S.c[c.i] ? ' disabled' : '') + '>' + t.label + ': ' + px(t.price) + '</option>').join('') + '</select></div>';
+  } else {
+    const b = c.book;
+    h += '<div class="card"><div class="verdict ' + (c.P ? cls(c.r) : '') + '">' + (c.P ? fR(c.r) + ' ' + money(c.P.cash) : c.decided === 'nofill' ? 'No fill' : 'Passed') + '</div>' +
+      '<p class="pos">' + (c.P ? 'Out: ' + esc(c.P.why) + ' on day ' + c.rv.days + '. Best ' + fR(c.rv.mfe) + ', worst ' + fR(c.rv.mae) + (c.rv.after != null ? ', after you were out ' + fR(c.rv.after) : '') + '.<br>' : '') +
+      (b.none ? 'By the book: no trade, it opened past the range.' : 'By the book: <b class="' + cls(b.r) + '">' + fR(b.r) + '</b>, ' + esc(b.why) + ' on day ' + b.days + '.') + ' Best gain in ' + T.DAYS + ' sessions ' + c.best.toFixed(0) + '%.</p>' +
+      '<b>' + c.ok + ' of 6 checks</b><ul class="checks">' + c.checks.map(x => '<li class="' + (x.ok ? 'ok' : '') + '">' + esc(x.text) + '</li>').join('') + '</ul>' +
+      '<div class="coach">' + esc(coach(c)) + '</div>' +
+      '<div class="row"><button id="next" class="go">' + (G.n >= PER_SESSION ? 'Session results' : 'Next chart') + '<kbd>Space</kbd></button></div></div>';
+    if (G.n >= PER_SESSION) h += summaryCard();
+  }
+  $('side').innerHTML = h;
+}
+function summaryCard() {
+  const tr = G.log.filter(x => x.you != null), st = T.stats(tr.map(x => x.you)), bk = T.stats(G.log.filter(x => x.book != null).map(x => x.book));
+  return '<div class="card"><h2>Session done</h2><p class="pos">' + money(G.equity - T.START) + ' on ' + tr.length + ' buys, ' + (G.log.length - tr.length) + ' passes.<br>Your expectancy ' + (tr.length ? fR(st.exp) : '-') +
+    ', buying every chart by the book ' + fR(bk.exp) + '.</p><div class="row"><button id="again" class="ink">New session</button></div></div>';
+}
+function renderLog() {
+  const rows = G.log.slice().reverse();
+  $('log').tBodies[0].innerHTML = rows.length ? rows.map(x => '<tr><td>' + x.n + '</td><td>' + esc(x.sym) + '</td><td>' + esc(x.real) + (x.d ? ' <span class="note">' + esc(x.d) + '</span>' : '') + '</td><td>' + esc(x.m) + '</td><td class="' + (x.you != null ? cls(x.you) : '') + '">' +
+    (x.you != null ? fR(x.you) : x.act === 'nofill' ? 'no fill' : 'pass') + '</td><td class="' + (x.book != null ? cls(x.book) : '') + '">' + (x.book != null ? fR(x.book) : 'no trade') + '</td><td>' + x.ok + '/6</td></tr>').join('')
+    : '<tr><td colspan="7" class="note">Your charts land here after each reveal.</td></tr>';
+  const svg = $('eq'), W = svg.clientWidth || 600, H = 120, e = G.eq, lo = Math.min(...e), hi = Math.max(...e), span = hi - lo || 1;
+  const x = i => 8 + i / Math.max(1, PER_SESSION) * (W - 16), y = v => H - 10 - (v - lo) / span * (H - 30);
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = '<line x1="8" x2="' + (W - 8) + '" y1="' + y(T.START) + '" y2="' + y(T.START) + '" stroke="var(--line)" stroke-dasharray="3 4"/>' +
+    '<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="' + e.map((v, i) => x(i) + ',' + y(v)).join(' ') + '"/>' +
+    '<text x="8" y="14" font-size="13" fill="var(--dim)">' + money(G.equity) + '</text>';
+}
+function renderDeck() {
+  $('decks').innerHTML = Object.entries(decks).map(([k, d]) => '<button data-deck="' + k + '" class="' + (k === deckKey ? 'on' : '') + '">' + esc(d.name) + '</button>').join('');
+  $('deckNote').textContent = decks[deckKey].note;
+}
+function renderCareer() {
+  const t = store.trades, st = T.stats(t.map(x => x.r)), groups = [['0-2', x => x.ok <= 2], ['3-4', x => x.ok >= 3 && x.ok <= 4], ['5-6', x => x.ok >= 5]];
+  if (!t.length) { $('career').innerHTML = '<p class="note">' + store.passes.length + ' passes so far. Your buys build a record here, split by how many checks they met.</p>'; return; }
+  const ex = groups.map(([k, f]) => [k, T.stats(t.filter(f).map(x => x.r))]), mx = Math.max(0.5, ...ex.map(g => Math.abs(g[1].exp)));
+  $('career').innerHTML = '<p class="pos">' + st.n + ' buys, ' + st.win.toFixed(0) + '% winners, expectancy <b class="' + cls(st.exp) + '">' + fR(st.exp) + '</b>. ' + store.sessions + ' sessions.</p>' +
+    ex.map(([k, s]) => '<div><span>' + k + ' checks</span><i style="width:' + (s.n ? Math.abs(s.exp) / mx * 60 : 0) + '%;' + (s.exp < 0 ? 'background:var(--dn)' : '') + '"></i>' + (s.n ? fR(s.exp) + ' on ' + s.n : 'none yet') + '</div>').join('');
+}
+
+/* ---------- chart ---------- */
+function col(name) { return getComputedStyle(document.body).getPropertyValue(name).trim() || '#888'; }
+function resolved() { const p = document.createElement('i'); document.body.appendChild(p); const out = {}; ['--ink', '--dim', '--up', '--dn', '--grid', '--acc', '--rs', '--s50', '--s200', '--e21', '--e10', '--line', '--chart'].forEach(k => { p.style.color = 'var(' + k + ')'; out[k] = getComputedStyle(p).color; }); p.remove(); return out; }
+function draw() {
+  const cv = $('cv'), c = G.c; if (!c) return;
+  const S = c.S, dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'), C = resolved(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const upto = c.i, vis = W > 900 ? 180 : W < 520 ? 80 : 120, pad = G.phase === 'pick' ? 8 : 3, a = Math.max(0, upto - vis + 1), slots = upto - a + 1 + pad;
+  const axW = 58, cw = (W - axW) / slots, X = i => (i - a + 0.5) * cw, pH = H * 0.66, vTop = pH + 8, vH = H - vTop - 4;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = a; i <= upto; i++) { lo = Math.min(lo, S.l[i]); hi = Math.max(hi, S.h[i]); }
+  const stopP = c.P ? c.P.stop : G.phase === 'pick' ? stopOf(c).price : null;
+  [S.pivot, S.limit, stopP].forEach(v => { if (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+  const m = (hi - lo) * 0.06; lo -= m; hi += m;
+  const Y = p => 6 + (hi - p) / (hi - lo) * (pH - 12);
+  g.font = '12.5px Geist,system-ui,sans-serif'; g.textBaseline = 'middle';
+  for (let k = 0; k <= 5; k++) { const p = lo + (hi - lo) * k / 5; g.strokeStyle = C['--grid']; g.lineWidth = 1; g.beginPath(); g.moveTo(0, Y(p)); g.lineTo(W - axW, Y(p)); g.stroke(); g.fillStyle = C['--dim']; g.textAlign = 'left'; g.fillText(px(p), W - axW + 6, Y(p)); }
+  // buy range and stop zone
+  const bx = Math.max(0, X(S.bi) - cw / 2 - (G.phase === 'pick' ? cw * 12 : 0)), rx = W - axW;
+  g.fillStyle = 'rgba(255,79,0,0.12)'; g.fillRect(bx, Y(S.limit), rx - bx, Y(S.pivot) - Y(S.limit));
+  if (stopP) {
+    const en = G.phase === 'pick' ? S.plan : c.P.entry;
+    g.fillStyle = 'rgba(209,54,27,0.10)'; g.fillRect(bx, Y(en), rx - bx, Y(stopP) - Y(en));
+    const rps = en - (c.P ? c.P.stop0 : stopP);
+    const stepR = Math.max(1, Math.ceil(14 / Math.max(0.5, Y(en) - Y(en + rps))));
+    for (let k = stepR; k <= 6 * stepR; k += stepR) { const rp = en + k * rps; if (rp > hi) break; g.strokeStyle = C['--line']; g.setLineDash([2, 5]); g.beginPath(); g.moveTo(bx, Y(rp)); g.lineTo(rx, Y(rp)); g.stroke(); g.setLineDash([]); g.fillStyle = C['--dim']; g.textAlign = 'right'; g.fillText('+' + k + 'R', rx - 4, Y(rp) - 7); }
+    g.strokeStyle = C['--dn']; g.lineWidth = 1.5; g.beginPath(); g.moveTo(bx, Y(stopP)); g.lineTo(rx, Y(stopP)); g.stroke();
+    g.fillStyle = C['--dn']; g.textAlign = 'left'; g.fillText('stop ' + px(stopP), bx + 4, Y(stopP) + 9);
+  }
+  g.strokeStyle = C['--acc']; g.lineWidth = 1.5; g.beginPath(); g.moveTo(bx, Y(S.pivot)); g.lineTo(rx, Y(S.pivot)); g.stroke();
+  g.fillStyle = C['--acc']; g.textAlign = 'left'; g.fillText('pivot ' + px(S.pivot), bx + 4, Y(S.pivot) - 9);
+  // lines
+  g.save(); g.beginPath(); g.rect(0, 0, W - axW, pH); g.clip();
+  let rlo = Infinity, rhi = -Infinity; for (let i = a; i <= upto; i++) { rlo = Math.min(rlo, S.rs[i]); rhi = Math.max(rhi, S.rs[i]); }
+  const line = (arr, color, w, ym) => { g.strokeStyle = color; g.lineWidth = w; g.beginPath(); let on = false; for (let i = a; i <= upto; i++) { if (arr[i] == null) { on = false; continue; } const yy = ym(arr[i]); on ? g.lineTo(X(i), yy) : g.moveTo(X(i), yy); on = true; } g.stroke(); };
+  line(S.rs, C['--rs'], 1.2, v => pH - 6 - (v - rlo) / ((rhi - rlo) || 1) * pH * 0.25);
+  line(S.s200, C['--s200'], 1.3, Y); line(S.s50, C['--s50'], 1.4, Y); line(S.e21, C['--e21'], 1.3, Y); line(S.e10, C['--e10'], 1, Y);
+  g.restore();
+  // candles and volume
+  let vmax = 0; for (let i = a; i <= upto; i++) vmax = Math.max(vmax, S.v[i]);
+  const bw = Math.max(1, Math.min(10, cw * 0.66));
+  for (let i = a; i <= upto; i++) {
+    const up = S.c[i] >= S.o[i], k = up ? C['--up'] : C['--dn'];
+    g.strokeStyle = g.fillStyle = k; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(X(i), Y(S.h[i])); g.lineTo(X(i), Y(S.l[i])); g.stroke();
+    const y1 = Y(Math.max(S.o[i], S.c[i])), y2 = Y(Math.min(S.o[i], S.c[i])); g.fillRect(X(i) - bw / 2, y1, bw, Math.max(1, y2 - y1));
+    const vh = S.v[i] / vmax * vH; g.globalAlpha = 0.45; g.fillRect(X(i) - bw / 2, vTop + vH - vh, bw, vh); g.globalAlpha = 1;
+  }
+  if (S.v50) line(S.v50.map(v => v), C['--dim'], 1, v => vTop + vH - v / vmax * vH);
+  // marks
+  if (c.P) c.P.marks.forEach(mk => { if (mk.i < a || mk.i > upto) return; const xx = X(mk.i), yy = Y(mk.p); g.fillStyle = mk.t === 'buy' ? C['--acc'] : C['--ink']; g.beginPath(); g.moveTo(xx, yy); g.lineTo(xx - 6, yy + (mk.t === 'buy' ? 10 : -10)); g.lineTo(xx + 6, yy + (mk.t === 'buy' ? 10 : -10)); g.fill(); });
+  if (G.phase === 'reveal') { g.strokeStyle = C['--acc']; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(X(S.bi) - cw / 2, 0); g.lineTo(X(S.bi) - cw / 2, H); g.stroke(); g.setLineDash([]); }
+  // hover readout
+  if (G.hover) {
+    const i = Math.max(a, Math.min(upto, a + Math.floor(G.hover.x / cw)));
+    g.strokeStyle = C['--dim']; g.beginPath(); g.moveTo(X(i), 0); g.lineTo(X(i), H); g.stroke();
+    const day = i - S.bi, txt = (day < 0 ? 'Day ' + day : day === 0 ? 'Buy day' : 'Day +' + day) + (G.phase === 'reveal' && S.raw.ds ? ' ' + ymd(S.raw.ds[i]) : '') + '  O ' + px(S.o[i]) + '  H ' + px(S.h[i]) + '  L ' + px(S.l[i]) + '  C ' + px(S.c[i]);
+    g.font = '13px Geist,system-ui,sans-serif'; const tw = g.measureText(txt).width + 14;
+    g.fillStyle = C['--chart']; g.globalAlpha = 0.92; g.fillRect(6, 6, tw, 24); g.globalAlpha = 1; g.fillStyle = C['--ink']; g.textAlign = 'left'; g.fillText(txt, 13, 18);
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = G.c;
+  if (b.dataset.risk) { c.risk = +b.dataset.risk; render(); }
+  else if (b.dataset.deck) { switchDeck(b.dataset.deck); }
+  else if (b.id === 'buy') decide(true);
+  else if (b.id === 'pass') decide(false);
+  else if (b.id === 'day') { stopPlay(); advance(1); }
+  else if (b.id === 'play') togglePlay();
+  else if (b.id === 'end') { stopPlay(); advance(999, true); }
+  else if (b.id === 'sellAll') { T.sell(c.S, c.P, c.i, 1); finish(); }
+  else if (b.id === 'sellHalf') { T.sell(c.S, c.P, c.i, 0.5); c.P.done ? finish() : render(); }
+  else if (b.id === 'next') nextChart();
+  else if (b.id === 'again' || b.id === 'newSession') newSession();
+  else if (b.id === 'resetCareer') { if (b.dataset.armed) { store.trades = []; store.passes = []; store.sessions = 0; store.seen = []; save(); render(); } else { b.dataset.armed = 1; b.textContent = 'Tap again to reset'; } }
+});
+document.addEventListener('change', e => {
+  const c = G.c, t = e.target;
+  if (t.id === 'stopSel') { c.stop = t.value; render(); }
+  if (t.id === 'planSel') { c.plan = t.value; }
+  if (t.id === 'stopTo' && t.value) { T.moveStop(c.S, c.P, c.i, +t.value); render(); }
+  if (t.id === 'file' && t.files[0]) {
+    const f = t.files[0], rd = new FileReader();
+    rd.onload = () => { try { const n = addPack('file', f.name.replace(/\.json$/i, '').slice(0, 18), JSON.parse(rd.result), f.name); if (n) switchDeck('file'); else { decks.file.note += ' Nothing playable in it.'; renderDeck(); } } catch (err) { $('deckNote').textContent = 'That file is not a chart pack: ' + err.message; } };
+    rd.readAsText(f);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('select,input') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (G.phase === 'pick' && k === 'b') decide(true);
+  else if (G.phase === 'pick' && k === 'p') decide(false);
+  else if (G.phase === 'play' && (k === 'n' || k === 'arrowright')) { stopPlay(); advance(1); }
+  else if (G.phase === 'play' && k === ' ') { e.preventDefault(); togglePlay(); }
+  else if (G.phase === 'play' && k === 'e') { stopPlay(); advance(999, true); }
+  else if (G.phase === 'play' && k === 's') { T.sell(G.c.S, G.c.P, G.c.i, 1); finish(); }
+  else if (G.phase === 'reveal' && (k === ' ' || k === 'enter')) { e.preventDefault(); nextChart(); }
+});
+const cvEl = $('cv');
+cvEl.addEventListener('pointermove', e => { const r = cvEl.getBoundingClientRect(); G.hover = { x: e.clientX - r.left }; draw(); });
+cvEl.addEventListener('pointerleave', () => { G.hover = null; draw(); });
+const ro = new ResizeObserver(() => { draw(); renderLog(); }); ro.observe(cvEl);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function nextChart() { if (G.n >= PER_SESSION) return newSession(); deal(); snap(); }
+function newSession() { G.n = 0; G.equity = T.START; G.eq = [T.START]; G.log = []; deal(); snap(); }
+function switchDeck(k) { if (!decks[k]) return; deckKey = k; G.order = []; G.pos = 0; newSession(); }
+
+/* Keep the session through a page reload (the current chart is dealt fresh). */
+function snap() { window.claude?.hot?.snapshot?.(() => ({ n: G.n, equity: G.equity, eq: G.eq, log: G.log, deck: deckKey })); }
+function start(d) {
+  d = d || {};
+  if (d.log) { G.n = d.n; G.equity = d.equity; G.eq = d.eq; G.log = d.log; }
+  deal(); snap();
+  // A pack in the repo (data/breakout_pack.json, grown by the weekly workflow) joins the decks when the page is served from the repo.
+  fetch('../data/breakout_pack.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(p => {
+    if (p && addPack('repo', 'Real charts', p, 'data/breakout_pack.json, built ' + String(p.built || '').slice(0, 10))) { if (d.deck === 'repo' || !d.deck) { deckKey = 'repo'; if (!G.log.length) deal(); else renderDeck(); } else renderDeck(); }
+  }).catch(() => {});
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
