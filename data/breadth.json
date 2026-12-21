@@ -1,36 +1,35 @@
 {
-  "generated_at": "2026-12-21T10:57:49.025190+11:00",
+  "generated_at": "2026-12-22T08:04:43.716034+11:00",
   "mmtw_proxy": {
-    "mmtw_proxy": 38.0,
-    "above_count": 38,
+    "mmtw_proxy": 40.0,
+    "above_count": 40,
     "valid_count": 100,
     "signal": "WASHED OUT \u2014 Watch for reversal opportunity",
     "note": "Sampled 100 of 503 S&P 500 components"
   },
   "nh_nl": {
-    "new_highs": 1,
+    "new_highs": 3,
     "new_lows": 0,
-    "nh_nl_ratio": 1.0,
+    "nh_nl_ratio": 3.0,
     "total_checked": 100,
-    "signal": "NEUTRAL \u2014 Mixed highs/lows",
+    "signal": "STRONG \u2014 NH/NL ratio bullish",
     "note": "Sampled 100 tickers, within 1% of 52-week range",
     "source": "yfinance"
   },
   "mco_mcsi": {
-    "mco": 3.7,
-    "mcsi": -31.97,
-    "mco_1sigma_plus": 2.43,
-    "mco_1sigma_minus": -2.43,
-    "mco_2sigma_plus": 4.86,
-    "mco_2sigma_minus": -4.86,
-    "mcsi_10ma": -24.63,
+    "mco": 3.37,
+    "mcsi": -28.59,
+    "mco_1sigma_plus": 2.44,
+    "mco_1sigma_minus": -2.44,
+    "mco_2sigma_plus": 4.89,
+    "mco_2sigma_minus": -4.89,
+    "mcsi_10ma": -26.15,
     "mcsi_above_10ma": false,
     "mcsi_curling_up": false,
     "mcsi_curling_down": false,
     "mco_signal": "OVERBOUGHT (+1\u03c3) \u2014 Stop adding new positions",
     "mcsi_signal": "BELOW 10MA \u2014 Caution",
     "mco_history": [
-      -9.18,
       -4.12,
       -2.72,
       -1.32,
@@ -49,14 +48,15 @@
       -6.38,
       -3.49,
       0.49,
-      3.7
+      3.7,
+      3.37
     ],
     "universe_size": 100
   },
-  "breadth_score": 41.6,
+  "breadth_score": 41.3,
   "breadth_summary": "BEARISH",
   "breadth_factors": [
-    "$MMTW: 38.0%",
-    "MCO: 3.7"
+    "$MMTW: 40.0%",
+    "MCO: 3.37"
   ]
 }

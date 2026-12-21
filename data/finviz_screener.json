@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-21T04:22:04.067833+11:00",
+  "generated_at": "2026-12-22T08:05:04.585332+11:00",
   "screener_breakdown": {
-    "1-Week Movers >20%": 14,
-    "1-Month Movers >30%": 9,
+    "1-Week Movers >20%": 9,
+    "1-Month Movers >30%": 10,
     "3-Month Movers >50%": 1,
     "6-Month Movers >100%": 1,
     "Daily Pullback-to-MA": 0
   },
   "combined_candidates": [
     {
-      "ticker": "P",
-      "company": "Everpure",
-      "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "price": 133.66,
-      "ret_1w": 27.02,
-      "ret_1m": 32.68,
-      "ret_3m": 17.6,
-      "ret_6m": 73.49,
-      "avg_vol": 3135320,
+      "ticker": "APP",
+      "company": "AppLovin",
+      "sector": "Communication Services",
+      "industry": "Advertising",
+      "price": 496.16,
+      "ret_1w": 14.87,
+      "ret_1m": 30.91,
+      "ret_3m": 50.93,
+      "ret_6m": 6.24,
+      "avg_vol": 5686184,
       "screeners": [
-        "1-Week Movers >20%",
-        "1-Month Movers >30%"
+        "1-Month Movers >30%",
+        "3-Month Movers >50%"
       ],
       "screener_count": 2,
       "high_confluence": true,
@@ -32,12 +32,12 @@
       "company": "Jabil",
       "sector": "Information Technology",
       "industry": "Electronic Manufacturing Services",
-      "price": 312.96,
-      "ret_1w": 34.31,
-      "ret_1m": 26.5,
-      "ret_3m": 3.09,
-      "ret_6m": -17.0,
-      "avg_vol": 1594325,
+      "price": 311.54,
+      "ret_1w": 33.44,
+      "ret_1m": 26.42,
+      "ret_3m": 0.86,
+      "ret_6m": -16.43,
+      "avg_vol": 1581649,
       "screeners": [
         "1-Week Movers >20%"
       ],
@@ -46,16 +46,16 @@
       "in_top_sector": true
     },
     {
-      "ticker": "FLEX",
-      "company": "Flex Ltd.",
+      "ticker": "P",
+      "company": "Everpure",
       "sector": "Information Technology",
-      "industry": "Electronic Manufacturing Services",
-      "price": 88.81,
-      "ret_1w": 25.24,
-      "ret_1m": 18.67,
-      "ret_3m": -20.43,
-      "ret_6m": -43.0,
-      "avg_vol": 5474705,
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "price": 137.13,
+      "ret_1w": 27.9,
+      "ret_1m": 29.98,
+      "ret_3m": 23.66,
+      "ret_6m": 89.51,
+      "avg_vol": 3009186,
       "screeners": [
         "1-Week Movers >20%"
       ],
@@ -64,34 +64,16 @@
       "in_top_sector": true
     },
     {
-      "ticker": "ORCL",
-      "company": "Oracle Corporation",
+      "ticker": "SMCI",
+      "company": "Supermicro",
       "sector": "Information Technology",
-      "industry": "Application Software",
-      "price": 120.46,
-      "ret_1w": 23.96,
-      "ret_1m": 5.77,
-      "ret_3m": -18.62,
-      "ret_6m": -30.7,
-      "avg_vol": 40811090,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "DDOG",
-      "company": "Datadog",
-      "sector": "Information Technology",
-      "industry": "Application Software",
-      "price": 203.12,
-      "ret_1w": 22.84,
-      "ret_1m": 21.55,
-      "ret_3m": -17.11,
-      "ret_6m": -8.24,
-      "avg_vol": 6190145,
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "price": 26.45,
+      "ret_1w": 24.76,
+      "ret_1m": 10.95,
+      "ret_3m": -36.33,
+      "ret_6m": -20.62,
+      "avg_vol": 34706665,
       "screeners": [
         "1-Week Movers >20%"
       ],
@@ -104,12 +86,12 @@
       "company": "Advanced Micro Devices",
       "sector": "Information Technology",
       "industry": "Semiconductors",
-      "price": 512.84,
-      "ret_1w": 22.02,
-      "ret_1m": -3.26,
-      "ret_3m": -16.68,
-      "ret_6m": -7.03,
-      "avg_vol": 32462870,
+      "price": 504.94,
+      "ret_1w": 23.61,
+      "ret_1m": 3.22,
+      "ret_3m": -19.05,
+      "ret_6m": -2.87,
+      "avg_vol": 29916431,
       "screeners": [
         "1-Week Movers >20%"
       ],
@@ -118,52 +100,16 @@
       "in_top_sector": true
     },
     {
-      "ticker": "CEG",
-      "company": "Constellation Energy",
-      "sector": "Utilities",
-      "industry": "Electric Utilities",
-      "price": 273.67,
-      "ret_1w": 21.13,
-      "ret_1m": 4.16,
-      "ret_3m": 4.57,
-      "ret_6m": -0.37,
-      "avg_vol": 4380140,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "BE",
-      "company": "Bloom Energy",
-      "sector": "Industrials",
-      "industry": "Electrical Components & Equipment",
-      "price": 212.87,
-      "ret_1w": 20.99,
-      "ret_1m": 24.5,
-      "ret_3m": -21.99,
-      "ret_6m": -38.45,
-      "avg_vol": 16143935,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": false
-    },
-    {
-      "ticker": "SMCI",
-      "company": "Supermicro",
+      "ticker": "ORCL",
+      "company": "Oracle Corporation",
       "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "price": 26.06,
-      "ret_1w": 20.76,
-      "ret_1m": 6.93,
-      "ret_3m": -36.75,
-      "ret_6m": -26.51,
-      "avg_vol": 35918340,
+      "industry": "Application Software",
+      "price": 121.01,
+      "ret_1w": 22.73,
+      "ret_1m": 9.44,
+      "ret_3m": -18.59,
+      "ret_6m": -26.2,
+      "avg_vol": 39632054,
       "screeners": [
         "1-Week Movers >20%"
       ],
@@ -172,16 +118,52 @@
       "in_top_sector": true
     },
     {
-      "ticker": "CIEN",
-      "company": "Ciena",
+      "ticker": "FLEX",
+      "company": "Flex Ltd.",
+      "sector": "Information Technology",
+      "industry": "Electronic Manufacturing Services",
+      "price": 87.51,
+      "ret_1w": 22.32,
+      "ret_1m": 17.91,
+      "ret_3m": -23.54,
+      "ret_6m": -42.37,
+      "avg_vol": 5336004,
+      "screeners": [
+        "1-Week Movers >20%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "ANET",
+      "company": "Arista Networks",
       "sector": "Information Technology",
       "industry": "Communications Equipment",
-      "price": 293.31,
-      "ret_1w": 20.7,
-      "ret_1m": 10.04,
-      "ret_3m": -19.85,
-      "ret_6m": -36.28,
-      "avg_vol": 3604430,
+      "price": 230.69,
+      "ret_1w": 21.91,
+      "ret_1m": 21.68,
+      "ret_3m": 12.43,
+      "ret_6m": 42.23,
+      "avg_vol": 7976830,
+      "screeners": [
+        "1-Week Movers >20%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "RDDT",
+      "company": "Reddit",
+      "sector": "Communication Services",
+      "industry": "Interactive Media & Services",
+      "price": 113.44,
+      "ret_1w": 20.55,
+      "ret_1m": 26.22,
+      "ret_3m": -27.12,
+      "ret_6m": -31.51,
+      "avg_vol": 4292531,
       "screeners": [
         "1-Week Movers >20%"
       ],
@@ -194,104 +176,14 @@
       "company": "NetApp",
       "sector": "Information Technology",
       "industry": "Technology Hardware, Storage & Peripherals",
-      "price": 198.07,
-      "ret_1w": 20.68,
-      "ret_1m": 15.03,
-      "ret_3m": 0.19,
-      "ret_6m": 25.78,
-      "avg_vol": 2252205,
+      "price": 198.4,
+      "ret_1w": 20.31,
+      "ret_1m": 16.58,
+      "ret_3m": 3.08,
+      "ret_6m": 26.38,
+      "avg_vol": 2229082,
       "screeners": [
         "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "STX",
-      "company": "Seagate Technology",
-      "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "price": 613.57,
-      "ret_1w": 20.42,
-      "ret_1m": 18.93,
-      "ret_3m": -30.01,
-      "ret_6m": -43.83,
-      "avg_vol": 4184360,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "LITE",
-      "company": "Lumentum",
-      "sector": "Information Technology",
-      "industry": "Communications Equipment",
-      "price": 691.19,
-      "ret_1w": 20.25,
-      "ret_1m": 25.43,
-      "ret_3m": -27.59,
-      "ret_6m": -22.68,
-      "avg_vol": 4353500,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "WDC",
-      "company": "Western Digital",
-      "sector": "Information Technology",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "price": 365.1,
-      "ret_1w": 20.14,
-      "ret_1m": 26.75,
-      "ret_3m": -18.49,
-      "ret_6m": -50.12,
-      "avg_vol": 7136930,
-      "screeners": [
-        "1-Week Movers >20%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "COHR",
-      "company": "Coherent Corp.",
-      "sector": "Information Technology",
-      "industry": "Electronic Components",
-      "price": 293.34,
-      "ret_1w": 14.66,
-      "ret_1m": 37.82,
-      "ret_3m": -8.76,
-      "ret_6m": -31.06,
-      "avg_vol": 8202340,
-      "screeners": [
-        "1-Month Movers >30%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "FFIV",
-      "company": "F5, Inc.",
-      "sector": "Information Technology",
-      "industry": "Communications Equipment",
-      "price": 453.9,
-      "ret_1w": 13.77,
-      "ret_1m": 41.38,
-      "ret_3m": 0.84,
-      "ret_6m": 16.01,
-      "avg_vol": 1416115,
-      "screeners": [
-        "1-Month Movers >30%"
       ],
       "screener_count": 1,
       "high_confluence": false,
@@ -302,66 +194,12 @@
       "company": "Palantir Technologies",
       "sector": "Information Technology",
       "industry": "Application Software",
-      "price": 204.26,
-      "ret_1w": 13.59,
-      "ret_1m": 30.38,
-      "ret_3m": 11.56,
-      "ret_6m": 70.93,
-      "avg_vol": 21308475,
-      "screeners": [
-        "1-Month Movers >30%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "AXON",
-      "company": "Axon Enterprise",
-      "sector": "Industrials",
-      "industry": "Aerospace & Defense",
-      "price": 440.81,
-      "ret_1w": 11.86,
-      "ret_1m": 46.6,
-      "ret_3m": -2.49,
-      "ret_6m": 7.51,
-      "avg_vol": 1593190,
-      "screeners": [
-        "1-Month Movers >30%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": false
-    },
-    {
-      "ticker": "CSCO",
-      "company": "Cisco",
-      "sector": "Information Technology",
-      "industry": "Communications Equipment",
-      "price": 130.97,
-      "ret_1w": 11.39,
-      "ret_1m": 34.77,
-      "ret_3m": 17.96,
-      "ret_6m": 8.59,
-      "avg_vol": 30519575,
-      "screeners": [
-        "1-Month Movers >30%"
-      ],
-      "screener_count": 1,
-      "high_confluence": false,
-      "in_top_sector": true
-    },
-    {
-      "ticker": "PANW",
-      "company": "Palo Alto Networks",
-      "sector": "Information Technology",
-      "industry": "Systems Software",
-      "price": 487.45,
-      "ret_1w": 10.83,
-      "ret_1m": 43.4,
-      "ret_3m": 31.12,
-      "ret_6m": 70.2,
-      "avg_vol": 8968960,
+      "price": 207.04,
+      "ret_1w": 17.71,
+      "ret_1m": 34.72,
+      "ret_3m": 11.92,
+      "ret_6m": 77.41,
+      "avg_vol": 20490647,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -374,12 +212,12 @@
       "company": "Fortinet",
       "sector": "Information Technology",
       "industry": "Systems Software",
-      "price": 189.82,
-      "ret_1w": 9.65,
-      "ret_1m": 44.01,
-      "ret_3m": 8.33,
-      "ret_6m": 30.56,
-      "avg_vol": 6812125,
+      "price": 195.13,
+      "ret_1w": 15.89,
+      "ret_1m": 48.43,
+      "ret_3m": 11.98,
+      "ret_6m": 31.84,
+      "avg_vol": 6733403,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -388,34 +226,106 @@
       "in_top_sector": true
     },
     {
-      "ticker": "SN",
-      "company": "SharkNinja",
-      "sector": "Consumer Discretionary",
-      "industry": "Household Appliances",
-      "price": 253.02,
-      "ret_1w": 4.89,
-      "ret_1m": 9.97,
-      "ret_3m": 51.06,
-      "ret_6m": 82.61,
-      "avg_vol": 2667820,
+      "ticker": "FFIV",
+      "company": "F5, Inc.",
+      "sector": "Information Technology",
+      "industry": "Communications Equipment",
+      "price": 453.54,
+      "ret_1w": 15.05,
+      "ret_1m": 42.58,
+      "ret_3m": 0.05,
+      "ret_6m": 16.43,
+      "avg_vol": 1426955,
       "screeners": [
-        "3-Month Movers >50%"
+        "1-Month Movers >30%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "PANW",
+      "company": "Palo Alto Networks",
+      "sector": "Information Technology",
+      "industry": "Systems Software",
+      "price": 493.26,
+      "ret_1w": 14.68,
+      "ret_1m": 36.36,
+      "ret_3m": 31.69,
+      "ret_6m": 69.55,
+      "avg_vol": 8705544,
+      "screeners": [
+        "1-Month Movers >30%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "AXON",
+      "company": "Axon Enterprise",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "price": 445.76,
+      "ret_1w": 13.69,
+      "ret_1m": 45.21,
+      "ret_3m": -2.95,
+      "ret_6m": 2.94,
+      "avg_vol": 1558336,
+      "screeners": [
+        "1-Month Movers >30%"
       ],
       "screener_count": 1,
       "high_confluence": false,
       "in_top_sector": false
     },
     {
-      "ticker": "CHTR",
-      "company": "Charter Communications",
-      "sector": "Communication Services",
-      "industry": "Cable & Satellite",
-      "price": 183.91,
-      "ret_1w": 4.64,
-      "ret_1m": 32.13,
-      "ret_3m": 49.1,
-      "ret_6m": 46.5,
-      "avg_vol": 3487115,
+      "ticker": "COHR",
+      "company": "Coherent Corp.",
+      "sector": "Information Technology",
+      "industry": "Electronic Components",
+      "price": 284.48,
+      "ret_1w": 12.84,
+      "ret_1m": 32.35,
+      "ret_3m": -8.35,
+      "ret_6m": -25.38,
+      "avg_vol": 7695715,
+      "screeners": [
+        "1-Month Movers >30%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "CSCO",
+      "company": "Cisco",
+      "sector": "Information Technology",
+      "industry": "Communications Equipment",
+      "price": 131.5,
+      "ret_1w": 10.49,
+      "ret_1m": 38.86,
+      "ret_3m": 24.02,
+      "ret_6m": 9.37,
+      "avg_vol": 30571639,
+      "screeners": [
+        "1-Month Movers >30%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
+    },
+    {
+      "ticker": "AKAM",
+      "company": "Akamai Technologies",
+      "sector": "Information Technology",
+      "industry": "Internet Services & Infrastructure",
+      "price": 119.34,
+      "ret_1w": 9.77,
+      "ret_1m": 30.13,
+      "ret_3m": 0.85,
+      "ret_6m": -0.44,
+      "avg_vol": 5914782,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -428,22 +338,40 @@
       "company": "Moderna",
       "sector": "Health Care",
       "industry": "Biotechnology",
-      "price": 240.76,
-      "ret_1w": 2.4,
-      "ret_1m": 22.34,
-      "ret_3m": 39.22,
-      "ret_6m": 305.7,
-      "avg_vol": 10910905,
+      "price": 245.66,
+      "ret_1w": 8.14,
+      "ret_1m": 23.24,
+      "ret_3m": 34.56,
+      "ret_6m": 302.72,
+      "avg_vol": 10839941,
       "screeners": [
         "6-Month Movers >100%"
       ],
       "screener_count": 1,
       "high_confluence": false,
       "in_top_sector": false
+    },
+    {
+      "ticker": "CHTR",
+      "company": "Charter Communications",
+      "sector": "Communication Services",
+      "industry": "Cable & Satellite",
+      "price": 174.92,
+      "ret_1w": 0.21,
+      "ret_1m": 31.34,
+      "ret_3m": 49.17,
+      "ret_6m": 32.77,
+      "avg_vol": 3501248,
+      "screeners": [
+        "1-Month Movers >30%"
+      ],
+      "screener_count": 1,
+      "high_confluence": false,
+      "in_top_sector": true
     }
   ],
   "high_confluence_count": 1,
-  "in_top_sector_count": 20,
+  "in_top_sector_count": 18,
   "universe_size": 501,
   "source": "yfinance (S&P 500)"
 }
