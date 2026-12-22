@@ -1,17 +1,20 @@
 name: US Pre-Market Briefing
 
-# Runs Sun–Thu at 10:20 PM AEST (12:20 UTC Sun–Thu)
-# Note: during AEDT (daylight saving, Oct–Apr) this fires at 11:20 PM local —
-#       still 10 minutes before the 11:30 PM US open.
+# Runs Mon-Fri 21:37 UTC, after every US close (20:00 or 21:00 UTC).
+#   Sydney: 08:37 in summer, 07:37 in winter, for that evening's 21:00-22:15 order window.
+# Why not just before the open: every number here comes from daily closes, so nothing
+#   changes between the US close and the next open, and GitHub starts scheduled jobs late
+#   (median 14 hours in December 2026). This leaves about 12 hours of slack.
+#   For a time you can rely on, use deploy/ on the Oracle box.
 on:
   schedule:
-    - cron: '20 12 * * 0,1,2,3,4'   # Sun–Thu 12:20 UTC = Sun–Thu 10:20 PM AEST
+    - cron: '37 21 * * 1-5'
   workflow_dispatch:                  # allow manual "Run workflow" from GitHub UI
 
 jobs:
   us-briefing:
     runs-on: ubuntu-latest
-    timeout-minutes: 20             # finviz_screener takes 2–3 min, allow headroom
+    timeout-minutes: 30             # more history is downloaded than before
     permissions:
       contents: write        # needed for git push back to repo
     env:

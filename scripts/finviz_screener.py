@@ -16,14 +16,14 @@ Outputs: data/finviz_screener.json
 
 import json
 import os
-from datetime import datetime
-from io import StringIO
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
-import requests
 import yfinance as yf
 import pytz
+
+from common import HISTORY, drop_unfinished_bar, read_wiki_tables
 
 DATA_DIR   = os.path.join(os.path.dirname(__file__), "..", "data")
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config", "watchlist.json")
@@ -55,11 +55,8 @@ def get_sp500_universe() -> pd.DataFrame:
     Falls back to the hardcoded list with empty metadata if Wikipedia is unavailable.
     """
     url = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; pre-market-bot/1.0)"}
     try:
-        resp = requests.get(url, headers=headers, timeout=20)
-        resp.raise_for_status()
-        df = pd.read_html(StringIO(resp.text))[0]
+        df = read_wiki_tables(url)[0]
         df = df.rename(columns={
             "Symbol":          "ticker",
             "Security":        "company",
@@ -85,7 +82,7 @@ def get_sp500_universe() -> pd.DataFrame:
 
 def download_universe(tickers: list) -> pd.DataFrame:
     """
-    Batch-download ~7 months of daily OHLCV for the ticker list.
+    Batch-download ~14 months of daily OHLCV for the ticker list.
     Returns a flat DataFrame with columns:
       ticker, date, close, volume, ret_1w, ret_1m, ret_3m, ret_6m,
       sma50, sma200, ema10, ema21, high_52w, avg_vol_20
@@ -93,11 +90,12 @@ def download_universe(tickers: list) -> pd.DataFrame:
     print(f"  Downloading price data for {len(tickers)} tickers...")
     raw = yf.download(
         tickers,
-        period="8mo",        # 8 months = enough for 6M return + buffer
+        period=HISTORY,      # needs 200+ sessions, or the 200-day average is always missing
         auto_adjust=True,
         progress=False,
         threads=True,
     )
+    raw = drop_unfinished_bar(raw, "us", datetime.now(timezone.utc))
     if raw.empty:
         print("  ERROR: yfinance download returned empty DataFrame")
         return pd.DataFrame()
@@ -242,6 +240,11 @@ def run_pullback_scan(df: pd.DataFrame) -> list:
 # Combine, deduplicate, enrich
 # ---------------------------------------------------------------------------
 
+def sector_key(name: str) -> str:
+    """The config says "Healthcare", the index list says "Health Care"."""
+    return name.lower().replace(" ", "")
+
+
 def build_candidates(screener_hits: dict, pullback_hits: list,
                      df: pd.DataFrame, meta: pd.DataFrame,
                      top_sectors: set) -> list:
@@ -285,7 +288,7 @@ def build_candidates(screener_hits: dict, pullback_hits: list,
         s["screener_count"]  = len(s["screeners"])
         s["high_confluence"] = s["screener_count"] >= 2
         s["in_top_sector"]   = any(
-            ts.lower() in s["sector"].lower() for ts in top_sectors
+            sector_key(ts) in sector_key(s["sector"]) for ts in top_sectors
         ) if top_sectors else False
 
     # Sort: high confluence first, then by 1W return descending

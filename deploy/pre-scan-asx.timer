@@ -1,0 +1,9 @@
+[Unit]
+Description=ASX briefing before the 06:00 session
+
+[Timer]
+OnCalendar=Mon..Fri 05:40 Australia/Sydney
+Unit=pre-scan@asx.service
+
+[Install]
+WantedBy=timers.target

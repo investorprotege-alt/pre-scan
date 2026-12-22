@@ -6,14 +6,14 @@ Outputs: data/sector_scan.json
 """
 
 import json
-import sys
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timezone
 
-import numpy as np
 import pandas as pd
 import yfinance as yf
 import pytz
+
+from common import HISTORY, drop_unfinished_bar, session_of
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config", "watchlist.json")
@@ -56,13 +56,21 @@ def get_atr(hist: pd.DataFrame, period: int = 14) -> float:
     return round(float(tr.rolling(period).mean().iloc[-1]), 4)
 
 
-def fetch_ticker_data(ticker: str, period: str = "6mo") -> dict:
+HIST_CACHE: dict = {}   # ticker -> price history, so each ticker downloads once
+
+
+def fetch_ticker_data(ticker: str, period: str = HISTORY) -> dict:
     """Download OHLCV and compute key metrics for a single ticker."""
     try:
         t = yf.Ticker(ticker)
         hist = t.history(period=period, auto_adjust=True)
+        hist = hist.dropna(subset=["Close"])
+        session = session_of(ticker)
+        if session:
+            hist = drop_unfinished_bar(hist, session, datetime.now(timezone.utc))
         if hist.empty:
             return {"ticker": ticker, "error": "no data"}
+        HIST_CACHE[ticker] = hist
 
         close = hist["Close"]
         price = round(float(close.iloc[-1]), 4)
@@ -70,6 +78,7 @@ def fetch_ticker_data(ticker: str, period: str = "6mo") -> dict:
         result = {
             "ticker": ticker,
             "price": price,
+            "last_bar": str(hist.index[-1].date()),
             "1w_roc": pct_change_over(close, 5),
             "1m_roc": pct_change_over(close, 21),
             "3m_roc": pct_change_over(close, 63),
@@ -94,8 +103,8 @@ def fetch_ticker_data(ticker: str, period: str = "6mo") -> dict:
             result["atr_mult_from_50sma"] = round(dist_from_50 / result["atr14"], 2)
 
         # 52-week high/low
-        hist_1y = t.history(period="1y", auto_adjust=True)
-        if not hist_1y.empty:
+        hist_1y = hist.iloc[-252:]
+        if len(hist_1y) >= 252:
             result["52w_high"] = round(float(hist_1y["High"].max()), 4)
             result["52w_low"]  = round(float(hist_1y["Low"].min()), 4)
             result["pct_from_52w_high"] = round((price / result["52w_high"] - 1) * 100, 2)
@@ -105,65 +114,73 @@ def fetch_ticker_data(ticker: str, period: str = "6mo") -> dict:
         return {"ticker": ticker, "error": str(e)}
 
 
-def compute_qqqe_scenario(data: dict) -> dict:
+def classify_qqqe(hist: pd.DataFrame) -> dict:
     """
-    Classify QQQE into one of Alex's (PrimeTrading) 4 scenarios using 21DMA structure.
+    Classify QQQE using the 21DMA structure (21 EMA of highs, closes and lows).
 
-    The 21DMA structure is a band defined by:
-      - High band:  21 EMA of daily highs
-      - Low band:   21 EMA of daily lows
-      - Mid:        21 EMA of daily closes
-
-    Scenarios:
-      1 = Pullback in uptrend  (price above mid band, above 200MA, pulling back to structure)
-      2 = Reclaim & backtest   (price recently broke below low band but recovered above mid)
-      3 = Reject & higher low  (price below mid band but above 200MA, higher lows)
-      4 = Reject & lower low   (price below low band, below 200MA, no longs)
+      0 = Extended        above the high band, no recent reclaim: uptrend, wait for a pullback
+      1 = Pullback        between the mid and high bands, above the 200-day
+      2 = Reclaim         back above mid after closing below the low band in the last 5 sessions
+      3 = Reject, higher low   below mid, above the 200-day, higher than 10 sessions ago
+      4 = Reject, lower low    everything else, including below the 200-day
+      None = not enough history to decide
     """
-    try:
-        t = yf.Ticker("QQQE")
-        hist = t.history(period="6mo", auto_adjust=True)
-        if len(hist) < 30:
-            return {"scenario": None, "description": "insufficient data"}
+    if len(hist) < 200:
+        return {"scenario": None, "description": f"UNKNOWN: only {len(hist)} sessions of history, 200 needed"}
 
-        high_ema21  = float(hist["High"].ewm(span=21, adjust=False).mean().iloc[-1])
-        low_ema21   = float(hist["Low"].ewm(span=21, adjust=False).mean().iloc[-1])
-        close_ema21 = float(hist["Close"].ewm(span=21, adjust=False).mean().iloc[-1])
-        sma200      = float(hist["Close"].rolling(200).mean().iloc[-1]) if len(hist) >= 200 else None
-        price       = float(hist["Close"].iloc[-1])
+    close = hist["Close"]
+    ema = lambda s: s.ewm(span=21, adjust=False).mean()
+    high_band, mid_band, low_band = ema(hist["High"]), ema(close), ema(hist["Low"])
+    price  = float(close.iloc[-1])
+    sma200 = float(close.rolling(200).mean().iloc[-1])
 
-        # Look at last 5 sessions to detect "recent recovery"
-        recent_closes = hist["Close"].iloc[-5:].values
-        recent_lows   = hist["Close"].iloc[-10:].values
+    above_200  = price > sma200
+    above_mid  = price > float(mid_band.iloc[-1])
+    above_high = price > float(high_band.iloc[-1])
+    # Compare each day with that day's own band, over the 5 sessions before today.
+    recent_break = bool((close.iloc[-6:-1] < low_band.iloc[-6:-1]).any())
+    higher_low   = price > float(close.iloc[-10])
 
-        above_mid_band   = price > close_ema21
-        above_high_band  = price > high_ema21
-        below_low_band   = price < low_ema21
-        above_200        = (price > sma200) if sma200 else True
-        recent_recovery  = (recent_closes[-1] > close_ema21) and (recent_closes[0] < low_ema21)
-        making_higher_lows = recent_lows[-1] > recent_lows[0]
+    if above_200 and above_mid and recent_break:
+        scenario, desc = 2, "Reclaim & backtest: engage, build positions"
+    elif above_200 and above_high:
+        scenario, desc = 0, "Extended above structure: uptrend intact, wait for a pullback before adding"
+    elif above_200 and above_mid:
+        scenario, desc = 1, "Pullback in uptrend: full Focus List execution"
+    elif above_200 and higher_low:
+        scenario, desc = 3, "Reject & higher low: pilot positions only (max 1-2% NER)"
+    else:
+        scenario, desc = 4, "Reject & lower low: NO longs, preserve capital"
 
-        if above_200 and above_mid_band and not above_high_band:
-            scenario, desc = 1, "Pullback in uptrend — aggressive, full Focus List execution"
-        elif above_200 and above_mid_band and recent_recovery:
-            scenario, desc = 2, "Reclaim & backtest — engage, build positions"
-        elif above_200 and not above_mid_band and making_higher_lows:
-            scenario, desc = 3, "Reject & higher low — pilot positions only (max 1-2% NER)"
-        else:
-            scenario, desc = 4, "Reject & lower low — NO longs, preserve capital"
+    return {
+        "scenario": scenario,
+        "description": desc,
+        "price": round(price, 4),
+        "ema21_high_band": round(float(high_band.iloc[-1]), 4),
+        "ema21_mid_band":  round(float(mid_band.iloc[-1]), 4),
+        "ema21_low_band":  round(float(low_band.iloc[-1]), 4),
+        "above_200sma": above_200,
+        "sma200": round(sma200, 4),
+    }
 
-        return {
-            "scenario": scenario,
-            "description": desc,
-            "price": round(price, 4),
-            "ema21_high_band": round(high_ema21, 4),
-            "ema21_mid_band":  round(close_ema21, 4),
-            "ema21_low_band":  round(low_ema21, 4),
-            "above_200sma": above_200,
-            "sma200": round(sma200, 4) if sma200 else None,
-        }
-    except Exception as e:
-        return {"scenario": None, "error": str(e)}
+
+def classify_regime(scenario, spy_above_200, spy_above_50) -> tuple:
+    """Return (regime, exposure_phase). Missing data gives UNKNOWN, never BEAR or BULL."""
+    if scenario is None or spy_above_200 is None or spy_above_50 is None:
+        return "UNKNOWN: data missing, check charts by hand", "Unknown"
+    if scenario == 4:
+        return "BEAR / BREAKDOWN: preserve capital", "Breakdown"
+    if not spy_above_200:
+        return "CAUTION: SPY below its 200-day, pilot positions only", "Out of Correction"
+    if scenario == 3:
+        return "CAUTION: pilot positions only", "Out of Correction"
+    if scenario == 2:
+        return "RECOVERING: build positions", "Out of Correction"
+    if scenario == 0:
+        return "UPTREND, EXTENDED: hold winners, no chasing", "Overbought"
+    if spy_above_50:
+        return "CONFIRMED UPTREND: full exposure", "Confirmed Uptrend Pullback"
+    return "CAUTION: SPY below its 50-day, reduced size", "Out of Correction"
 
 
 def rank_sectors(sector_list: list, data_map: dict, label: str) -> list:
@@ -216,7 +233,7 @@ def run():
 
     # --- QQQE 21DMA scenario ---
     print("Computing QQQE scenario...")
-    qqqe_scenario = compute_qqqe_scenario(data_map)
+    qqqe_scenario = classify_qqqe(HIST_CACHE.get("QQQE", pd.DataFrame()))
 
     # --- Sector rankings ---
     us_sectors_ranked  = rank_sectors(cfg["us_sector_etfs"], data_map, "US")
@@ -241,11 +258,11 @@ def run():
 
     # RSP/SPY and QQQE/QQQ equal-weight divergence
     rsp = data_map.get("RSP", {}).get("price")
-    spy = data_map.get("SPY", {}).get("price")
+    spy_price = data_map.get("SPY", {}).get("price")
     qqq = data_map.get("QQQ", {}).get("price")
     qqqe = data_map.get("QQQE", {}).get("price")
     equal_weight_ratios = {
-        "rsp_spy_ratio": round(rsp / spy, 4) if rsp and spy else None,
+        "rsp_spy_ratio": round(rsp / spy_price, 4) if rsp and spy_price else None,
         "qqqe_qqq_ratio": round(qqqe / qqq, 4) if qqqe and qqq else None,
     }
 
@@ -324,23 +341,12 @@ def run():
         vix_regime = "Unknown"
 
     # --- Market regime score (simple) ---
-    spy_above_200 = data_map.get("SPY", {}).get("above_200sma", False)
-    spy_above_50  = (data_map.get("SPY", {}).get("pct_from_50sma", -999) or -999) > 0
-    qqqe_above_200 = data_map.get("QQQE", {}).get("above_200sma", False)
-    qqqe_scenario_num = qqqe_scenario.get("scenario", 4)
-
-    if qqqe_scenario_num == 1 and spy_above_200 and spy_above_50:
-        regime = "CONFIRMED UPTREND — Full exposure"
-        exposure_phase = "Confirmed Uptrend Pullback"
-    elif qqqe_scenario_num == 2 and spy_above_200:
-        regime = "RECOVERING — Build positions"
-        exposure_phase = "Out of Correction"
-    elif qqqe_scenario_num == 3:
-        regime = "CAUTION — Pilot positions only"
-        exposure_phase = "Out of Correction"
-    else:
-        regime = "BEAR / BREAKDOWN — Preserve capital"
-        exposure_phase = "Breakdown"
+    spy = data_map.get("SPY", {})
+    spy_above_200 = spy.get("above_200sma")
+    spy_pct_50    = spy.get("pct_from_50sma")
+    spy_above_50  = None if spy_pct_50 is None else spy_pct_50 > 0
+    regime, exposure_phase = classify_regime(
+        qqqe_scenario.get("scenario"), spy_above_200, spy_above_50)
 
     # --- Assemble output ---
     output = {
@@ -352,6 +358,7 @@ def run():
             "vix_regime": vix_regime,
             "spy_above_200sma": spy_above_200,
             "spy_above_50sma": spy_above_50,
+            "last_us_bar": spy.get("last_bar"),
         },
         "qqqe_scenario": qqqe_scenario,
         "equal_weight_ratios": equal_weight_ratios,

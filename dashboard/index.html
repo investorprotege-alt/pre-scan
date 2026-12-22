@@ -607,8 +607,9 @@ function rocBadge(val) {
   return `<span class='badge ${cls}'>${sign}${Number(val).toFixed(1)}%</span>`;
 }
 function scenarioBadge(n) {
-  const cls = {1:'g',2:'b',3:'o',4:'r'}[n] || 'n';
-  const labels = {1:'S1: Pullback ↗',2:'S2: Reclaim',3:'S3: Higher Low',4:'S4: NO LONGS'};
+  if (n == null) return "<span class='badge n'>No data</span>";
+  const cls = {0:'o',1:'g',2:'b',3:'o',4:'r'}[n] || 'n';
+  const labels = {0:'S0: Extended, wait',1:'S1: Pullback ↗',2:'S2: Reclaim',3:'S3: Higher Low',4:'S4: NO LONGS'};
   return `<span class='badge ${cls}'>${labels[n] || 'S'+n}</span>`;
 }
 function exposureBadge(phase) {
@@ -909,7 +910,7 @@ function buildTVActions(scan, breadth) {
   if (topASX.length) items.push(`<li><span class='tv-icon'>📊</span> ASX top sectors: <strong>${topASX.join(', ')}</strong></li>`);
 
   const q = scan?.qqqe_scenario || {};
-  if (q.scenario) items.push(`<li><span class='tv-icon'>📈</span> QQQE currently: <strong>Scenario ${q.scenario}</strong> — ${q.description}</li>`);
+  if (q.scenario != null) items.push(`<li><span class='tv-icon'>📈</span> QQQE currently: <strong>Scenario ${q.scenario}</strong> — ${q.description}</li>`);
 
   const mco = breadth?.mco_mcsi || {};
   if (mco.mco_signal) items.push(`<li><span class='tv-icon'>📉</span> MCO: ${mco.mco_signal}</li>`);

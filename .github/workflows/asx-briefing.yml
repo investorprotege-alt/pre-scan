@@ -1,17 +1,19 @@
 name: ASX Pre-Market Briefing
 
-# Runs Mon–Fri at 6:50 AM AEST (20:50 UTC Sun–Thu)
-# Note: during AEDT (daylight saving, Oct–Apr) this fires at 7:50 AM local —
-#       still well before the 10:00 AM ASX open.
+# Runs Sun-Thu 08:23 UTC (18:23 AEST / 19:23 AEDT) for the next morning's 06:00-07:00 session.
+# Why the evening before: the ASX has closed, and at 06:00 Sydney in summer the US market
+#   is still trading, so a morning run would read an unfinished US bar anyway.
+#   GitHub starts scheduled jobs late (median 12 hours in December 2026).
+#   For a time you can rely on, use deploy/ on the Oracle box.
 on:
   schedule:
-    - cron: '50 20 * * 0,1,2,3,4'   # Sun–Thu 20:50 UTC = Mon–Fri 6:50 AM AEST
+    - cron: '23 8 * * 0-4'
   workflow_dispatch:                  # allow manual "Run workflow" from GitHub UI
 
 jobs:
   asx-briefing:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write        # needed for git push back to repo
     env:

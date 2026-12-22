@@ -18,10 +18,12 @@ Outputs: data/briefing_{session}_{date}.html
 import argparse
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytz
+
+from common import market_is_open
 
 DATA_DIR    = Path(__file__).parent.parent / "data"
 CONFIG_PATH = Path(__file__).parent.parent / "config" / "watchlist.json"
@@ -52,8 +54,11 @@ def roc_badge(val) -> str:
 
 
 def scenario_badge(n) -> str:
-    colors = {1: "green", 2: "blue", 3: "orange", 4: "red"}
+    if n is None:
+        return "<span class='badge neutral'>No data</span>"
+    colors = {0: "orange", 1: "green", 2: "blue", 3: "orange", 4: "red"}
     labels = {
+        0: "S0: Extended, wait",
         1: "S1: Pullback in uptrend",
         2: "S2: Reclaim &amp; backtest",
         3: "S3: Reject &amp; higher low",
@@ -73,6 +78,31 @@ def exposure_badge(phase: str) -> str:
     }
     color = color_map.get(phase, "neutral")
     return f"<span class='badge {color}'>{phase}</span>"
+
+
+def ma_mark(above) -> str:
+    return "?" if above is None else "✓" if above else "✗"
+
+
+def is_stale(generated_at, now, hours: int = 3) -> bool:
+    """True if a data file is missing or was not refreshed by this run."""
+    try:
+        return now - datetime.fromisoformat(generated_at) > timedelta(hours=hours)
+    except (TypeError, ValueError):
+        return True
+
+
+def build_warnings(session: str, now, files: dict) -> str:
+    """Banner for a late run or data that failed to refresh. Empty when all is well."""
+    msgs = []
+    if market_is_open(session, now):
+        msgs.append("LATE: the market is already open. Read for review only. No new orders from this email.")
+    old = [name for name, d in files.items() if is_stale(d.get("generated_at"), now)]
+    if old:
+        msgs.append(f"OLD DATA: {', '.join(old)} did not refresh in this run.")
+    if not msgs:
+        return ""
+    return "<div style='background:#fee2e2;border:2px solid #991b1b;border-radius:8px;padding:12px 16px;margin-bottom:14px;color:#991b1b;font-weight:700'>" + "<br>".join(msgs) + "</div>"
 
 
 def fmt(val, decimals=2, suffix="") -> str:
@@ -204,8 +234,8 @@ def build_index_health_table(scan: dict) -> str:
           <td>{idx['name']}</td>
           <td>{fmt(idx.get('price'), 2)}</td>
           <td>{roc_badge(idx.get('1w_roc'))}</td>
-          <td><span class='badge {ma50_cls}'>{'✓' if above_50 else '✗'} 50MA</span></td>
-          <td><span class='badge {ma200_cls}'>{'✓' if above_200 else '✗'} 200MA</span></td>
+          <td><span class='badge {ma50_cls}'>{ma_mark(above_50)} 50MA</span></td>
+          <td><span class='badge {ma200_cls}'>{ma_mark(above_200)} 200MA</span></td>
           <td>{fmt(atr_mult, 1)}×{atr_warn}</td>
         </tr>"""
     return f"""
@@ -279,7 +309,7 @@ def build_asx_leaders_section(scan: dict, rs_data: dict) -> str:
               <td>{fmt(s.get('ema10'), 2)}</td>
               <td>{fmt(s.get('ema21'), 2)}</td>
               <td>{fmt(s.get('sma50'), 2)}</td>
-              <td><span class='badge {ma200_cls}'>{'✓' if above_200 else '✗'}</span></td>
+              <td><span class='badge {ma200_cls}'>{ma_mark(above_200)}</span></td>
               <td><span class='badge {rs_cls}'>{rs if rs else '—'}</span></td>
               <td><span class='badge {near_cls}'>{near_str}</span></td>
             </tr>"""
@@ -311,9 +341,9 @@ def build_finviz_section(finviz: dict, scan: dict) -> str:
           <td><strong>{c.get('ticker', '')}</strong></td>
           <td>{c.get('company', '')[:25]}</td>
           <td>{c.get('sector', '')[:20]}</td>
-          <td>{c.get('market_cap', '')}</td>
           <td>{c.get('price', '')}</td>
-          <td>{c.get('change', '')}</td>
+          <td>{roc_badge(c.get('ret_1w'))}</td>
+          <td>{roc_badge(c.get('ret_1m'))}</td>
           <td>{s_badges}</td>
           <td>{'✓' if in_top else ''}</td>
         </tr>"""
@@ -324,8 +354,8 @@ def build_finviz_section(finviz: dict, scan: dict) -> str:
   <p>Top sectors today: <strong>{', '.join(top_sectors)}</strong> (highlighted rows = in top sector)</p>
   <table>
     <thead><tr>
-      <th>Ticker</th><th>Company</th><th>Sector</th><th>Mkt Cap</th>
-      <th>Price</th><th>Chg</th><th>Screeners Hit</th><th>Top Sector</th>
+      <th>Ticker</th><th>Company</th><th>Sector</th><th>Price</th>
+      <th>1W</th><th>1M</th><th>Screeners Hit</th><th>Top Sector</th>
     </tr></thead>
     <tbody>{rows}</tbody>
   </table>
@@ -366,7 +396,7 @@ def build_focus_list_section(session: str, cfg: dict) -> str:
 
 def build_preentry_checklist() -> str:
     checks = [
-        ("Market", "QQQE in Scenario 1 or 2"),
+        ("Market", "QQQE in Scenario 1 or 2 (not 0: extended)"),
         ("Breadth", "MCO/MCSI supportive — not curling down"),
         ("Regime", "Regime dashboard not bearish"),
         ("Extension", "Stock within 1×ATR of 21DMA structure"),
@@ -425,7 +455,7 @@ def build_tradingview_actions(scan: dict, session: str, cfg: dict) -> str:
                 actions.append(f"<li><strong>{ticker}</strong> — Set alerts at PDL, 21EMA, key range lows on TradingView</li>")
 
         qqqe_s = scan.get("qqqe_scenario", {}).get("scenario")
-        if qqqe_s:
+        if qqqe_s is not None:
             desc = scan.get("qqqe_scenario", {}).get("description", "")
             actions.append(f"<li>Check <strong>QQQE</strong> 21DMA structure on TradingView — currently {desc}</li>")
 
@@ -538,7 +568,11 @@ def generate_briefing(session: str) -> str:
     session_label = "ASX Pre-Market" if session == "asx" else "US Pre-Market"
     generated_at = scan.get("generated_at", now_aest.isoformat())
 
+    files = {"sector scan": scan, "breadth": breadth}
+    if session == "us":
+        files["screener"] = finviz
     body_parts = [
+        build_warnings(session, datetime.now(timezone.utc), files),
         build_regime_section(scan, breadth),
     ]
 
@@ -575,7 +609,7 @@ def generate_briefing(session: str) -> str:
 </head>
 <body>
   <div class="container">
-    <h1>{session_label} Briefing — {now_aest.strftime('%A %d %b %Y, %H:%M AEST')}</h1>
+    <h1>{session_label} Briefing — {now_aest.strftime('%A %d %b %Y, %H:%M %Z')}</h1>
     <div class="header-meta">
       Data generated: {generated_at} |
       Regime: <strong>{scan.get('market_regime', {}).get('regime', '—')}</strong>

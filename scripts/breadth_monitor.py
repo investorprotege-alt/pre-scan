@@ -11,15 +11,14 @@ Outputs: data/breadth.json
 
 import json
 import os
-import time
-from datetime import datetime
-from io import StringIO
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
-import requests
 import yfinance as yf
 import pytz
+
+from common import drop_unfinished_bar, read_wiki_tables
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -61,12 +60,8 @@ NDX100_FALLBACK = [
 def get_sp500_tickers() -> list:
     """Fetch S&P 500 tickers from Wikipedia using proper User-Agent."""
     url = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; pre-market-bot/1.0; +https://github.com)"}
     try:
-        resp = requests.get(url, headers=headers, timeout=20)
-        resp.raise_for_status()
-        tables = pd.read_html(StringIO(resp.text))
-        df = tables[0]
+        df = read_wiki_tables(url)[0]
         tickers = df["Symbol"].str.replace(".", "-", regex=False).tolist()
         print(f"  Got {len(tickers)} S&P 500 tickers from Wikipedia")
         return tickers
@@ -78,11 +73,8 @@ def get_sp500_tickers() -> list:
 def get_ndx100_tickers() -> list:
     """Fetch Nasdaq-100 tickers from Wikipedia using proper User-Agent."""
     url = "https://en.wikipedia.org/wiki/Nasdaq-100"
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; pre-market-bot/1.0; +https://github.com)"}
     try:
-        resp = requests.get(url, headers=headers, timeout=20)
-        resp.raise_for_status()
-        tables = pd.read_html(StringIO(resp.text))
+        tables = read_wiki_tables(url)
         for t in tables:
             if "Ticker" in t.columns:
                 tickers = t["Ticker"].str.replace(".", "-", regex=False).tolist()
@@ -108,6 +100,7 @@ def batch_download(tickers: list, period: str = "1y") -> pd.DataFrame:
             progress=False,
             threads=True,
         )
+        raw = drop_unfinished_bar(raw, "us", datetime.now(timezone.utc))
         if raw.empty:
             return pd.DataFrame()
         # Handle both single-ticker (Series) and multi-ticker (DataFrame) results
@@ -125,7 +118,20 @@ def batch_download(tickers: list, period: str = "1y") -> pd.DataFrame:
 # $MMTW proxy: % of tickers above 20-day SMA
 # ---------------------------------------------------------------------------
 
-def compute_mmtw_proxy(tickers: list, sample_size: int = 100) -> dict:
+def mmtw_signal(mmtw: float) -> str:
+    """40% above the 20-day is weak, not washed out. Washouts are 20% and below."""
+    if mmtw > 80:
+        return "OVERBOUGHT: caution, stop adding"
+    if mmtw > 50:
+        return "HEALTHY: uptrend participation broad"
+    if mmtw > 40:
+        return "NEUTRAL: mixed conditions"
+    if mmtw > 20:
+        return "WEAK: under half participating, stay selective"
+    return "WASHED OUT: watch for a reversal"
+
+
+def compute_mmtw_proxy(tickers: list, sample_size: int = 600) -> dict:
     """% of S&P 500 components above their 20-day SMA (batch yfinance download)."""
     import random
     random.seed(42)
@@ -148,14 +154,7 @@ def compute_mmtw_proxy(tickers: list, sample_size: int = 100) -> dict:
     total = valid.sum()
     mmtw = round(float(above / total * 100), 1)
 
-    if mmtw > 70:
-        signal = "OVERBOUGHT — Caution, stop adding"
-    elif mmtw > 50:
-        signal = "HEALTHY — Uptrend participation broad"
-    elif mmtw > 40:
-        signal = "NEUTRAL — Mixed conditions"
-    else:
-        signal = "WASHED OUT — Watch for reversal opportunity"
+    signal = mmtw_signal(mmtw)
 
     return {
         "mmtw_proxy": mmtw,
@@ -170,7 +169,7 @@ def compute_mmtw_proxy(tickers: list, sample_size: int = 100) -> dict:
 # NH/NL: computed via yfinance 52-week range (replaces Barchart scrape)
 # ---------------------------------------------------------------------------
 
-def compute_nh_nl(tickers: list, sample_size: int = 100) -> dict:
+def compute_nh_nl(tickers: list, sample_size: int = 600) -> dict:
     """
     Compute New Highs / New Lows by checking proximity to 52-week high/low.
     A stock is a 'New High' if it's within 1% of its 52-week high.
@@ -182,6 +181,7 @@ def compute_nh_nl(tickers: list, sample_size: int = 100) -> dict:
     print(f"  Computing NH/NL on {len(sample)} stocks (batch download)...")
 
     raw = yf.download(sample, period="1y", auto_adjust=True, progress=False, threads=True)
+    raw = drop_unfinished_bar(raw, "us", datetime.now(timezone.utc))
     if raw.empty:
         return {"new_highs": None, "new_lows": None, "error": "download failed"}
 
@@ -232,7 +232,7 @@ def compute_mco_mcsi(tickers: list) -> dict:
     sample = tickers[:100]
     print(f"  Computing MCO/MCSI on {len(sample)} NDX components (batch download)...")
 
-    closes = batch_download(sample, period="6mo")
+    closes = batch_download(sample, period="1y")
     if closes.empty or len(closes) < 40:
         return {"mco": None, "mcsi": None, "error": "insufficient data"}
 
@@ -306,6 +306,7 @@ def compute_mco_mcsi(tickers: list) -> dict:
         "mcsi_signal": mcsi_signal,
         "mco_history": mco_history,
         "universe_size": len(sample),
+        "mcsi_note": "The MCSI level depends on where the sum starts; only its position against the 10MA is meaningful",
     }
 
 
@@ -321,10 +322,10 @@ def run():
     ndx100 = get_ndx100_tickers()
 
     print("Computing $MMTW proxy...")
-    mmtw = compute_mmtw_proxy(sp500, sample_size=100)
+    mmtw = compute_mmtw_proxy(sp500)
 
     print("Computing NH/NL (via yfinance 52-week range)...")
-    nh_nl = compute_nh_nl(sp500, sample_size=100)
+    nh_nl = compute_nh_nl(sp500)
 
     print("Computing MCO/MCSI...")
     mco_mcsi = compute_mco_mcsi(ndx100 if ndx100 else sp500[:100])
