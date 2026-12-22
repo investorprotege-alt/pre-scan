@@ -1,0 +1,9 @@
+[Unit]
+Description=US briefing before the 21:00 order window
+
+[Timer]
+OnCalendar=Mon..Fri 20:15 Australia/Sydney
+Unit=pre-scan@us.service
+
+[Install]
+WantedBy=timers.target

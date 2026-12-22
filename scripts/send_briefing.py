@@ -29,6 +29,7 @@ import pytz
 # Add scripts dir to path so we can import briefing_gen
 sys.path.insert(0, str(Path(__file__).parent))
 import briefing_gen
+from common import market_is_open
 
 DATA_DIR        = Path(__file__).parent.parent / "data"
 CONFIG_PATH     = Path(__file__).parent.parent / "config" / "watchlist.json"
@@ -162,8 +163,10 @@ def run(session: str, file_path: str | None = None, open_browser: bool = True):
     session_label = "ASX Pre-Market" if session == "asx" else "US Pre-Market"
     subject = (
         f"{session_label} Briefing - "
-        f"{now_aest.strftime('%a %d %b %Y, %H:%M AEST')}"
+        f"{now_aest.strftime('%a %d %b %Y, %H:%M %Z')}"
     )
+    if market_is_open(session, now_aest):
+        subject = "[LATE, review only] " + subject
 
     print(f"\nBriefing: {briefing_path.name}")
     print(f"Subject:  {subject}")
@@ -208,3 +211,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     result = run(args.session, args.file, open_browser=not args.no_browser)
+    # On GitHub or a server, a failed send must fail the job so an alert goes out.
+    if args.no_browser and not result["email_sent"]:
+        sys.exit(1)

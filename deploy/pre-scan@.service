@@ -1,0 +1,9 @@
+[Unit]
+Description=Pre-market briefing (%i)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/pre-scan/deploy/run_session.sh %i
+TimeoutStartSec=20min

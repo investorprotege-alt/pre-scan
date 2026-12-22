@@ -10,12 +10,17 @@ Run weekly (Sunday). Outputs: data/rs_rankings.json
 
 import json
 import os
-from datetime import datetime
+import sys
+from datetime import datetime, timezone
 
-import numpy as np
 import pandas as pd
 import yfinance as yf
 import pytz
+
+from common import drop_unfinished_bar, read_wiki_tables
+
+# Refuse to publish a "ranking" of a handful of names.
+MIN_US, MIN_ASX = 400, 150
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config", "watchlist.json")
@@ -29,7 +34,7 @@ def load_config():
 
 def get_sp500_tickers() -> list:
     try:
-        tables = pd.read_html("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies")
+        tables = read_wiki_tables("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies")
         return tables[0]["Symbol"].str.replace(".", "-", regex=False).tolist()
     except Exception as e:
         print(f"  WARNING: S&P 500 list fetch failed: {e}")
@@ -38,7 +43,7 @@ def get_sp500_tickers() -> list:
 
 def get_asx200_tickers() -> list:
     try:
-        tables = pd.read_html("https://en.wikipedia.org/wiki/S%26P/ASX_200")
+        tables = read_wiki_tables("https://en.wikipedia.org/wiki/S%26P/ASX_200")
         for t in tables:
             for col in t.columns:
                 if "ticker" in str(col).lower() or "code" in str(col).lower():
@@ -113,6 +118,7 @@ def rank_universe(tickers: list, label: str) -> list:
 
     closes_df = pd.concat(all_closes, axis=1)
     closes_df = closes_df.loc[:, ~closes_df.columns.duplicated()]
+    closes_df = drop_unfinished_bar(closes_df, label.lower(), datetime.now(timezone.utc))
 
     # Compute raw RS scores
     rows = []
@@ -146,7 +152,8 @@ def run():
     asx200 = get_asx200_tickers()
 
     # Always include watchlist leaders even if not in the broad indices
-    extra_us = [item["ticker"] for item in cfg.get("indices", []) if "." not in item["ticker"]]
+    extra_us = [item["ticker"] for item in cfg.get("indices", [])
+                if "." not in item["ticker"] and not item["ticker"].startswith("^")]
     extra_asx = [
         item["ticker"]
         for group in cfg["asx_leaders"].values()
@@ -155,6 +162,10 @@ def run():
 
     us_universe  = list(dict.fromkeys(sp500 + extra_us))   # dedup, preserve order
     asx_universe = list(dict.fromkeys(asx200 + extra_asx))
+
+    if len(sp500) < MIN_US or len(asx200) < MIN_ASX:
+        sys.exit(f"ERROR: universe too small (US {len(sp500)}, ASX {len(asx200)}). "
+                 "Keeping last week's file instead of publishing a meaningless ranking.")
 
     print(f"\nUS universe: {len(us_universe)} tickers")
     print(f"ASX universe: {len(asx_universe)} tickers")
