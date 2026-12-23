@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T06:21:28.414512+11:00",
+  "generated_at": "2026-12-23T11:48:38.136166+11:00",
   "mmtw_proxy": {
     "mmtw_proxy": 41.0,
     "above_count": 41,
@@ -17,24 +17,24 @@
     "source": "yfinance"
   },
   "mco_mcsi": {
-    "mco": 2.33,
-    "mcsi": -26.27,
-    "mco_1sigma_plus": 2.44,
-    "mco_1sigma_minus": -2.44,
-    "mco_2sigma_plus": 4.89,
-    "mco_2sigma_minus": -4.89,
-    "mcsi_10ma": -27.34,
+    "mco": 3.13,
+    "mcsi": -25.45,
+    "mco_1sigma_plus": 2.47,
+    "mco_1sigma_minus": -2.47,
+    "mco_2sigma_plus": 4.94,
+    "mco_2sigma_minus": -4.94,
+    "mcsi_10ma": -27.25,
     "mcsi_above_10ma": true,
     "mcsi_curling_up": true,
     "mcsi_curling_down": false,
-    "mco_signal": "NEUTRAL \u2014 Normal conditions",
+    "mco_signal": "OVERBOUGHT (+1\u03c3) \u2014 Stop adding new positions",
     "mcsi_signal": "CURLING UP \u2014 Press with conviction, full sizing",
     "mco_history": [
-      -2.72,
+      -2.73,
       -1.32,
       2.44,
       2.0,
-      2.81,
+      2.8,
       2.28,
       1.82,
       0.62,
@@ -45,19 +45,19 @@
       -2.34,
       -4.7,
       -6.38,
-      -3.49,
+      -3.5,
       0.49,
       3.7,
       3.37,
-      2.33
+      3.13
     ],
     "universe_size": 100
   },
-  "breadth_score": 68.5,
+  "breadth_score": 70.9,
   "breadth_summary": "BULLISH",
   "breadth_factors": [
     "$MMTW: 41.0%",
-    "MCO: 2.33",
+    "MCO: 3.13",
     "MCSI above 10MA"
   ]
 }
