@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T05:45:37.482897+11:00",
+  "generated_at": "2026-12-25T11:53:57.029980+11:00",
   "market_regime": {
     "regime": "BEAR / BREAKDOWN \u2014 Preserve capital",
     "exposure_phase": "Breakdown",
@@ -264,14 +264,14 @@
     {
       "ticker": "RSP",
       "name": "Equal-Weight S&P 500",
-      "price": 217.87,
-      "sma50": 215.7198,
+      "price": 217.85,
+      "sma50": 215.7194,
       "sma200": null,
       "above_50sma": true,
       "above_200sma": null,
-      "1w_roc": 2.88,
-      "1m_roc": 2.21,
-      "atr_mult_from_50sma": 0.74
+      "1w_roc": 2.87,
+      "1m_roc": 2.2,
+      "atr_mult_from_50sma": 0.73
     },
     {
       "ticker": "^VIX",
@@ -341,8 +341,8 @@
       "ticker": "AUDUSD=X",
       "name": "AUD/USD",
       "price": 0.6521,
-      "1w_roc": 2.01,
-      "1m_roc": -1.71,
+      "1w_roc": 1.16,
+      "1m_roc": -1.61,
       "above_200sma": null
     },
     {
@@ -356,25 +356,25 @@
     {
       "ticker": "EURUSD=X",
       "name": "EUR/USD",
-      "price": 1.0711,
-      "1w_roc": 0.37,
-      "1m_roc": -2.29,
+      "price": 1.07,
+      "1w_roc": -0.29,
+      "1m_roc": -2.46,
       "above_200sma": null
     },
     {
       "ticker": "GBPUSD=X",
       "name": "GBP/USD",
-      "price": 1.28,
-      "1w_roc": 0.31,
-      "1m_roc": -2.38,
+      "price": 1.2782,
+      "1w_roc": -0.08,
+      "1m_roc": -2.52,
       "above_200sma": null
     },
     {
       "ticker": "JPY=X",
       "name": "USD/JPY",
-      "price": 161.862,
-      "1w_roc": -0.17,
-      "1m_roc": 1.63,
+      "price": 161.898,
+      "1w_roc": 0.25,
+      "1m_roc": 1.69,
       "above_200sma": null
     }
   ],

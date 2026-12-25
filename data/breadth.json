@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T05:45:53.086165+11:00",
+  "generated_at": "2026-12-25T11:54:14.694868+11:00",
   "mmtw_proxy": {
-    "mmtw_proxy": 64.0,
-    "above_count": 64,
+    "mmtw_proxy": 65.0,
+    "above_count": 65,
     "valid_count": 100,
     "signal": "HEALTHY \u2014 Uptrend participation broad",
     "note": "Sampled 100 of 503 S&P 500 components"
@@ -53,10 +53,10 @@
     ],
     "universe_size": 100
   },
-  "breadth_score": 85.6,
+  "breadth_score": 86.0,
   "breadth_summary": "BULLISH",
   "breadth_factors": [
-    "$MMTW: 64.0%",
+    "$MMTW: 65.0%",
     "MCO: 6.75",
     "MCSI above 10MA"
   ]
