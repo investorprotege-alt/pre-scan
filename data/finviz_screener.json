@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T05:46:16.537268+11:00",
+  "generated_at": "2026-12-28T05:05:39.659400+11:00",
   "screener_breakdown": {
     "1-Week Movers >20%": 0,
     "1-Month Movers >30%": 15,
@@ -18,7 +18,7 @@
       "ret_1m": 32.68,
       "ret_3m": 62.72,
       "ret_6m": 5.99,
-      "avg_vol": 5573741,
+      "avg_vol": 5587175,
       "screeners": [
         "1-Month Movers >30%",
         "3-Month Movers >50%"
@@ -32,12 +32,12 @@
       "company": "Everpure",
       "sector": "Information Technology",
       "industry": "Technology Hardware, Storage & Peripherals",
-      "price": 141.54,
-      "ret_1w": 11.43,
-      "ret_1m": 53.51,
-      "ret_3m": 12.33,
-      "ret_6m": 104.66,
-      "avg_vol": 2728626,
+      "price": 140.69,
+      "ret_1w": 10.76,
+      "ret_1m": 52.59,
+      "ret_3m": 11.66,
+      "ret_6m": 103.43,
+      "avg_vol": 2741715,
       "screeners": [
         "1-Month Movers >30%",
         "6-Month Movers >100%"
@@ -56,7 +56,7 @@
       "ret_1m": 35.77,
       "ret_3m": 63.38,
       "ret_6m": 38.04,
-      "avg_vol": 3238645,
+      "avg_vol": 3238730,
       "screeners": [
         "1-Month Movers >30%",
         "3-Month Movers >50%"
@@ -75,7 +75,7 @@
       "ret_1m": 52.56,
       "ret_3m": 16.53,
       "ret_6m": 33.56,
-      "avg_vol": 6503281,
+      "avg_vol": 6503530,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -93,7 +93,7 @@
       "ret_1m": 41.92,
       "ret_3m": 33.68,
       "ret_6m": 64.68,
-      "avg_vol": 8209478,
+      "avg_vol": 8228370,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -111,7 +111,7 @@
       "ret_1m": 39.14,
       "ret_3m": 13.55,
       "ret_6m": 48.82,
-      "avg_vol": 7504396,
+      "avg_vol": 7512035,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -129,7 +129,7 @@
       "ret_1m": 41.75,
       "ret_3m": 25.35,
       "ret_6m": 18.0,
-      "avg_vol": 31146814,
+      "avg_vol": 31201480,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -147,7 +147,7 @@
       "ret_1m": 9.58,
       "ret_3m": 52.43,
       "ret_6m": 35.38,
-      "avg_vol": 9509882,
+      "avg_vol": 9559170,
       "screeners": [
         "3-Month Movers >50%"
       ],
@@ -165,7 +165,7 @@
       "ret_1m": 37.96,
       "ret_3m": 2.42,
       "ret_6m": -5.23,
-      "avg_vol": 1437055,
+      "avg_vol": 1440785,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -183,7 +183,7 @@
       "ret_1m": 32.77,
       "ret_3m": 4.08,
       "ret_6m": 4.68,
-      "avg_vol": 5704802,
+      "avg_vol": 5705095,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -201,7 +201,7 @@
       "ret_1m": 10.33,
       "ret_3m": 26.14,
       "ret_6m": 272.92,
-      "avg_vol": 10585099,
+      "avg_vol": 10597635,
       "screeners": [
         "6-Month Movers >100%"
       ],
@@ -219,7 +219,7 @@
       "ret_1m": 32.56,
       "ret_3m": 13.12,
       "ret_6m": 9.54,
-      "avg_vol": 33772249,
+      "avg_vol": 33783090,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -237,7 +237,7 @@
       "ret_1m": 42.05,
       "ret_3m": 1.59,
       "ret_6m": 14.09,
-      "avg_vol": 1435242,
+      "avg_vol": 1435270,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -255,7 +255,7 @@
       "ret_1m": 35.81,
       "ret_3m": -26.42,
       "ret_6m": -15.71,
-      "avg_vol": 13533798,
+      "avg_vol": 13544740,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -273,7 +273,7 @@
       "ret_1m": 32.75,
       "ret_3m": -4.96,
       "ret_6m": -16.03,
-      "avg_vol": 1569770,
+      "avg_vol": 1569845,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -291,7 +291,7 @@
       "ret_1m": 31.4,
       "ret_3m": -21.2,
       "ret_6m": -38.6,
-      "avg_vol": 6465590,
+      "avg_vol": 6467155,
       "screeners": [
         "1-Month Movers >30%"
       ],
@@ -309,7 +309,7 @@
       "ret_1m": 31.17,
       "ret_3m": -12.99,
       "ret_6m": -32.36,
-      "avg_vol": 7425589,
+      "avg_vol": 7429905,
       "screeners": [
         "1-Month Movers >30%"
       ],

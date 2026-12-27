@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:53:57.029980+11:00",
+  "generated_at": "2026-12-28T05:04:52.691442+11:00",
   "market_regime": {
     "regime": "BEAR / BREAKDOWN \u2014 Preserve capital",
     "exposure_phase": "Breakdown",
@@ -291,48 +291,48 @@
       "ticker": "GC=F",
       "name": "Gold",
       "leveraged_etf": "NUGT",
-      "price": 3646.7,
-      "1w_roc": -2.35,
-      "1m_roc": 2.38,
+      "price": 3651.5,
+      "1w_roc": -2.23,
+      "1m_roc": 2.52,
       "above_50sma": false,
       "above_200sma": null,
-      "ema21": 3707.8003,
-      "sma50": 3849.838
+      "ema21": 3708.2366,
+      "sma50": 3849.934
     },
     {
       "ticker": "CL=F",
       "name": "Crude Oil",
       "leveraged_etf": "UCO",
-      "price": 80.93,
-      "1w_roc": -0.71,
-      "1m_roc": -1.37,
+      "price": 80.63,
+      "1w_roc": -1.08,
+      "1m_roc": -1.73,
       "above_50sma": false,
       "above_200sma": null,
-      "ema21": 82.2332,
-      "sma50": 88.3338
+      "ema21": 82.2059,
+      "sma50": 88.3278
     },
     {
       "ticker": "SI=F",
       "name": "Silver",
       "leveraged_etf": "AGQ",
-      "price": 42.753,
-      "1w_roc": -1.31,
-      "1m_roc": 4.89,
+      "price": 42.81,
+      "1w_roc": -1.18,
+      "1m_roc": 5.03,
       "above_50sma": false,
       "above_200sma": null,
-      "ema21": 43.5567,
-      "sma50": 47.6627
+      "ema21": 43.5619,
+      "sma50": 47.6638
     },
     {
       "ticker": "NG=F",
       "name": "Natural Gas",
       "leveraged_etf": "BOIL",
-      "price": 3.125,
-      "1w_roc": -13.36,
-      "1m_roc": -5.96,
+      "price": 3.126,
+      "1w_roc": -13.34,
+      "1m_roc": -5.93,
       "above_50sma": false,
       "above_200sma": null,
-      "ema21": 3.5388,
+      "ema21": 3.5389,
       "sma50": 3.2824
     }
   ],
@@ -340,15 +340,15 @@
     {
       "ticker": "AUDUSD=X",
       "name": "AUD/USD",
-      "price": 0.6521,
-      "1w_roc": 1.16,
-      "1m_roc": -1.61,
+      "price": 0.6526,
+      "1w_roc": 1.24,
+      "1m_roc": -1.54,
       "above_200sma": null
     },
     {
       "ticker": "DX-Y.NYB",
       "name": "DXY (US Dollar Index)",
-      "price": 106.064,
+      "price": 106.06,
       "1w_roc": 0.01,
       "1m_roc": 2.17,
       "above_200sma": null
@@ -356,25 +356,25 @@
     {
       "ticker": "EURUSD=X",
       "name": "EUR/USD",
-      "price": 1.07,
-      "1w_roc": -0.29,
-      "1m_roc": -2.46,
+      "price": 1.0675,
+      "1w_roc": 0.03,
+      "1m_roc": -2.62,
       "above_200sma": null
     },
     {
       "ticker": "GBPUSD=X",
       "name": "GBP/USD",
-      "price": 1.2782,
-      "1w_roc": -0.08,
-      "1m_roc": -2.52,
+      "price": 1.2796,
+      "1w_roc": 0.03,
+      "1m_roc": -2.41,
       "above_200sma": null
     },
     {
       "ticker": "JPY=X",
       "name": "USD/JPY",
-      "price": 161.898,
-      "1w_roc": 0.25,
-      "1m_roc": 1.69,
+      "price": 161.809,
+      "1w_roc": -0.21,
+      "1m_roc": 1.6,
       "above_200sma": null
     }
   ],
